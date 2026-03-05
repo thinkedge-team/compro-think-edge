@@ -1,2980 +1,617 @@
 <!doctype html>
-<html
-    lang="id"
-    data-theme="dark"
-    data-lang="id"
->
-    <head>
-        <meta charset="UTF-8" />
-        <meta
-            name="viewport"
-            content="width=device-width,initial-scale=1.0"
-        />
-        <title>ThinkEdge — IT Consulting</title>
-        <link
-            rel="preconnect"
-            href="https://fonts.googleapis.com"
-        />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300&display=swap"
-            rel="stylesheet"
-        />
-        <style>
-            *,
-            *::before,
-            *::after {
-                box-sizing: border-box;
-                margin: 0;
-                padding: 0;
-            }
-            html {
-                scroll-behavior: smooth;
-            }
+<html lang="id" data-theme="dark" data-lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ThinkEdge — IT Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 
-            [data-theme="dark"] {
-                --bg: #080603;
-                --bg2: #0f0d08;
-                --surface: #141109;
-                --surface2: #1a1710;
-                --border: rgba(255, 120, 30, 0.1);
-                --border2: rgba(255, 255, 255, 0.07);
-                --accent: #ff6520;
-                --accent2: #ff9a45;
-                --accent-dim: rgba(255, 101, 32, 0.1);
-                --text: #f2ebe0;
-                --text2: #9e8e78;
-                --text3: #5c5040;
-                --card: rgba(255, 255, 255, 0.025);
-                --card-hover: rgba(255, 101, 32, 0.05);
-                --nav-bg: rgba(8, 6, 3, 0.9);
-                --popup-bg: #111008;
-                color-scheme: dark;
-            }
-            [data-theme="light"] {
-                --bg: #fefaf4;
-                --bg2: #f8f2e8;
-                --surface: #f2ead8;
-                --surface2: #ebe1cc;
-                --border: rgba(200, 100, 20, 0.15);
-                --border2: rgba(0, 0, 0, 0.08);
-                --accent: #d95500;
-                --accent2: #ff7a20;
-                --accent-dim: rgba(217, 85, 0, 0.08);
-                --text: #1c1508;
-                --text2: #7a6040;
-                --text3: #b09070;
-                --card: rgba(255, 255, 255, 0.65);
-                --card-hover: rgba(217, 85, 0, 0.04);
-                --nav-bg: rgba(254, 250, 244, 0.93);
-                --popup-bg: #fffdf9;
-                color-scheme: light;
-            }
+/* ═══ DARK THEME — warm charcoal + orange ═══ */
+[data-theme="dark"]{
+  --bg:        #080705;
+  --bg2:       #0E0C09;
+  --surface:   #111009;
+  --surface2:  #171410;
+  --border:    rgba(255,107,35,0.13);
+  --border2:   rgba(255,255,255,0.065);
+  --border3:   rgba(255,255,255,0.038);
+  --accent:    #FF6B23;
+  --accent2:   #FF9A5C;
+  --accent3:   #FFBA7F;
+  --accent-dim:rgba(255,107,35,0.1);
+  --accent-glow:rgba(255,107,35,0.28);
+  --accent-mid:rgba(255,107,35,0.18);
+  --text:      #F5EEE5;
+  --text2:     #9A8878;
+  --text3:     #4A3F35;
+  --card:      rgba(255,255,255,0.022);
+  --card-hover:rgba(255,107,35,0.055);
+  --nav-bg:    rgba(8,7,5,0.9);
+  --popup-bg:  #100E0B;
+  color-scheme:dark
+}
 
-            body {
-                background: var(--bg);
-                color: var(--text);
-                font-family: "Outfit", sans-serif;
-                font-size: 16px;
-                line-height: 1.6;
-                overflow-x: hidden;
-                transition:
-                    background 0.4s,
-                    color 0.4s;
-            }
-            body::after {
-                content: "";
-                position: fixed;
-                inset: 0;
-                background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-                pointer-events: none;
-                z-index: 9999;
-                opacity: 0.025;
-            }
+/* ═══ LIGHT THEME — warm cream + orange ═══ */
+[data-theme="light"]{
+  --bg:        #FDFAF5;
+  --bg2:       #F8F3EB;
+  --surface:   #F2E9DF;
+  --surface2:  #EBE0D2;
+  --border:    rgba(210,90,15,0.16);
+  --border2:   rgba(0,0,0,0.08);
+  --border3:   rgba(0,0,0,0.04);
+  --accent:    #D95400;
+  --accent2:   #F07030;
+  --accent3:   #FF9660;
+  --accent-dim:rgba(217,84,0,0.08);
+  --accent-glow:rgba(217,84,0,0.22);
+  --accent-mid:rgba(217,84,0,0.14);
+  --text:      #1C1510;
+  --text2:     #7A6255;
+  --text3:     #C0A898;
+  --card:      rgba(255,255,255,0.75);
+  --card-hover:rgba(217,84,0,0.04);
+  --nav-bg:    rgba(253,250,245,0.93);
+  --popup-bg:  #FFFEFB;
+  color-scheme:light
+}
 
-            /* CURSOR */
-            .cursor {
-                position: fixed;
-                width: 8px;
-                height: 8px;
-                background: var(--accent);
-                border-radius: 50%;
-                pointer-events: none;
-                z-index: 10001;
-                transition: transform 0.2s;
-                transform: translate(-50%, -50%);
-            }
-            .cursor-ring {
-                position: fixed;
-                width: 32px;
-                height: 32px;
-                border: 1.5px solid var(--accent);
-                border-radius: 50%;
-                pointer-events: none;
-                z-index: 10000;
-                opacity: 0.45;
-                transform: translate(-50%, -50%);
-                transition:
-                    width 0.3s,
-                    height 0.3s,
-                    opacity 0.3s;
-            }
-            .cursor.expand {
-                transform: translate(-50%, -50%) scale(2.5);
-            }
-            .cursor-ring.expand {
-                width: 52px;
-                height: 52px;
-                opacity: 0.7;
-            }
-            @media (hover: none) {
-                .cursor,
-                .cursor-ring {
-                    display: none;
-                }
-            }
+/* ═══ BASE ═══ */
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Instrument Sans',sans-serif;
+  font-size:16px;line-height:1.6;
+  overflow-x:hidden;
+  transition:background .4s,color .4s
+}
+body::after{
+  content:"";position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:0.02;mix-blend-mode:overlay
+}
 
-            /* NAV */
-            nav {
-                position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                z-index: 300;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                padding: 1rem 5%;
-                transition:
-                    background 0.4s,
-                    border-color 0.4s,
-                    backdrop-filter 0.4s;
-                border-bottom: 1px solid transparent;
-            }
-            nav.scrolled {
-                background: var(--nav-bg);
-                border-color: var(--border2);
-                backdrop-filter: blur(20px);
-                -webkit-backdrop-filter: blur(20px);
-            }
-            .logo {
-                font-family: "Outfit", sans-serif;
-                font-size: 1.5rem;
-                font-weight: 800;
-                color: var(--text);
-                text-decoration: none;
-                letter-spacing: -0.03em;
-                display: flex;
-                align-items: center;
-                gap: 2px;
-            }
-            .logo em {
-                color: var(--accent);
-                font-style: normal;
-            }
-            .logo-dot {
-                width: 6px;
-                height: 6px;
-                border-radius: 50%;
-                background: var(--accent);
-                margin-left: 3px;
-                box-shadow: 0 0 10px var(--accent);
-                animation: blink 2.5s ease-in-out infinite;
-            }
-            @keyframes blink {
-                0%,
-                100% {
-                    opacity: 1;
-                    transform: scale(1);
-                }
-                50% {
-                    opacity: 0.5;
-                    transform: scale(0.7);
-                }
-            }
-            .nav-links {
-                display: flex;
-                align-items: center;
-                gap: 0.15rem;
-                list-style: none;
-            }
-            .nav-links a {
-                color: var(--text2);
-                text-decoration: none;
-                font-size: 0.85rem;
-                font-weight: 500;
-                padding: 0.45rem 0.9rem;
-                border-radius: 6px;
-                transition:
-                    color 0.2s,
-                    background 0.2s;
-                letter-spacing: 0.01em;
-            }
-            .nav-links a:hover {
-                color: var(--text);
-                background: var(--accent-dim);
-            }
-            .nav-controls {
-                display: flex;
-                align-items: center;
-                gap: 0.5rem;
-            }
-            .ctrl {
-                background: var(--card);
-                border: 1px solid var(--border2);
-                color: var(--text2);
-                padding: 0.42rem 0.85rem;
-                border-radius: 6px;
-                font-size: 0.78rem;
-                font-weight: 700;
-                cursor: pointer;
-                transition: all 0.2s;
-                font-family: inherit;
-                letter-spacing: 0.05em;
-            }
-            .ctrl:hover {
-                border-color: var(--accent);
-                color: var(--accent);
-            }
-            .ctrl-icon {
-                padding: 0.42rem 0.7rem;
-            }
-            .nav-cta {
-                background: var(--accent) !important;
-                color: #fff !important;
-                border: none;
-                padding: 0.5rem 1.25rem !important;
-                border-radius: 7px;
-                font-weight: 600 !important;
-                box-shadow: 0 4px 20px rgba(255, 101, 32, 0.3);
-                transition: all 0.25s !important;
-            }
-            .nav-cta:hover {
-                background: var(--accent2) !important;
-                box-shadow: 0 6px 28px rgba(255, 101, 32, 0.45) !important;
-                transform: translateY(-1px) !important;
-            }
-            .burger {
-                display: none;
-                flex-direction: column;
-                gap: 5px;
-                cursor: pointer;
-                background: none;
-                border: none;
-                padding: 4px;
-            }
-            .burger span {
-                display: block;
-                width: 22px;
-                height: 2px;
-                background: var(--text);
-                border-radius: 2px;
-                transition: 0.3s;
-            }
-            .burger.open span:nth-child(1) {
-                transform: rotate(45deg) translate(5px, 5px);
-            }
-            .burger.open span:nth-child(2) {
-                opacity: 0;
-            }
-            .burger.open span:nth-child(3) {
-                transform: rotate(-45deg) translate(5px, -5px);
-            }
+/* ═══ CURSOR ═══ */
+.cursor{position:fixed;width:7px;height:7px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:10001;transform:translate(-50%,-50%);transition:transform .15s}
+.cursor-ring{position:fixed;width:34px;height:34px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:10000;opacity:.38;transform:translate(-50%,-50%);transition:width .28s,height .28s,opacity .28s}
+.cursor.expand{transform:translate(-50%,-50%) scale(2.4)}
+.cursor-ring.expand{width:54px;height:54px;opacity:.62}
+@media(hover:none){.cursor,.cursor-ring{display:none}}
 
-            /* HERO */
-            #hero {
-                min-height: 100vh;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                text-align: center;
-                padding: 130px 5% 90px;
-                position: relative;
-                overflow: hidden;
-            }
-            .orb {
-                position: absolute;
-                border-radius: 50%;
-                pointer-events: none;
-                filter: blur(90px);
-            }
-            .orb-1 {
-                width: 700px;
-                height: 700px;
-                background: radial-gradient(
-                    circle,
-                    rgba(255, 101, 32, 0.13),
-                    transparent 70%
-                );
-                top: -180px;
-                left: -180px;
-                animation: f1 15s ease-in-out infinite alternate;
-            }
-            .orb-2 {
-                width: 500px;
-                height: 500px;
-                background: radial-gradient(
-                    circle,
-                    rgba(255, 154, 69, 0.09),
-                    transparent 70%
-                );
-                bottom: -120px;
-                right: -150px;
-                animation: f2 19s ease-in-out infinite alternate;
-            }
-            .orb-3 {
-                width: 280px;
-                height: 280px;
-                background: radial-gradient(
-                    circle,
-                    rgba(255, 101, 32, 0.07),
-                    transparent 70%
-                );
-                top: 40%;
-                right: 12%;
-                animation: f1 11s ease-in-out infinite alternate;
-            }
-            @keyframes f1 {
-                from {
-                    transform: translate(0, 0) rotate(0);
-                }
-                to {
-                    transform: translate(45px, 35px) rotate(18deg);
-                }
-            }
-            @keyframes f2 {
-                from {
-                    transform: translate(0, 0) rotate(0);
-                }
-                to {
-                    transform: translate(-35px, -45px) rotate(-12deg);
-                }
-            }
-            #hero::before {
-                content: "";
-                position: absolute;
-                inset: 0;
-                background-image:
-                    linear-gradient(var(--border2) 1px, transparent 1px),
-                    linear-gradient(90deg, var(--border2) 1px, transparent 1px);
-                background-size: 52px 52px;
-                mask-image: radial-gradient(
-                    ellipse 82% 62% at 50% 50%,
-                    black 20%,
-                    transparent 100%
-                );
-                pointer-events: none;
-            }
-            .hero-eyebrow {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.55rem;
-                background: var(--accent-dim);
-                border: 1px solid rgba(255, 101, 32, 0.28);
-                padding: 0.38rem 1rem;
-                border-radius: 100px;
-                font-size: 0.7rem;
-                font-weight: 700;
-                letter-spacing: 0.12em;
-                text-transform: uppercase;
-                color: var(--accent);
-                margin-bottom: 2rem;
-                position: relative;
-                z-index: 1;
-                opacity: 0;
-                animation: up 0.8s 0.2s forwards;
-            }
-            .pulse {
-                width: 7px;
-                height: 7px;
-                border-radius: 50%;
-                background: var(--accent);
-                box-shadow: 0 0 8px var(--accent);
-                animation: blink 2s infinite;
-            }
-            .hero-h {
-                font-family: "Outfit", sans-serif;
-                font-size: clamp(3rem, 8vw, 6.5rem);
-                font-weight: 800;
-                line-height: 1;
-                letter-spacing: -0.04em;
-                max-width: 980px;
-                position: relative;
-                z-index: 1;
-                opacity: 0;
-                animation: up 0.9s 0.35s forwards;
-            }
-            .hero-h .it {
-                font-family: "Fraunces", serif;
-                font-style: italic;
-                font-weight: 300;
-                letter-spacing: -0.02em;
-            }
-            .hero-h .orange {
-                background: linear-gradient(
-                    125deg,
-                    var(--accent),
-                    var(--accent2)
-                );
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
-            }
-            .hero-h .line {
-                display: inline-block;
-                position: relative;
-            }
-            .hero-h .line::after {
-                content: "";
-                position: absolute;
-                bottom: -5px;
-                left: 0;
-                right: 0;
-                height: 3px;
-                background: linear-gradient(
-                    90deg,
-                    var(--accent),
-                    var(--accent2)
-                );
-                border-radius: 2px;
-                transform: scaleX(0);
-                animation: grow 0.7s 1.2s forwards;
-            }
-            @keyframes grow {
-                from {
-                    transform: scaleX(0);
-                }
-                to {
-                    transform: scaleX(1);
-                }
-            }
-            .hero-sub {
-                font-size: clamp(1rem, 1.9vw, 1.15rem);
-                color: var(--text2);
-                max-width: 560px;
-                margin: 1.8rem auto 0;
-                font-weight: 300;
-                line-height: 1.8;
-                position: relative;
-                z-index: 1;
-                opacity: 0;
-                animation: up 0.9s 0.55s forwards;
-            }
-            .hero-btns {
-                display: flex;
-                gap: 0.9rem;
-                flex-wrap: wrap;
-                justify-content: center;
-                margin-top: 2.5rem;
-                position: relative;
-                z-index: 1;
-                opacity: 0;
-                animation: up 0.9s 0.72s forwards;
-            }
-            .btn-p {
-                background: var(--accent);
-                color: #fff;
-                padding: 0.9rem 2.1rem;
-                border-radius: 8px;
-                font-family: inherit;
-                font-size: 0.9rem;
-                font-weight: 600;
-                text-decoration: none;
-                transition: all 0.25s;
-                box-shadow: 0 4px 24px rgba(255, 101, 32, 0.35);
-                display: inline-flex;
-                align-items: center;
-                gap: 0.5rem;
-            }
-            .btn-p:hover {
-                background: var(--accent2);
-                transform: translateY(-3px);
-                box-shadow: 0 10px 36px rgba(255, 101, 32, 0.5);
-            }
-            .btn-g {
-                background: transparent;
-                color: var(--text);
-                padding: 0.9rem 2.1rem;
-                border-radius: 8px;
-                border: 1px solid var(--border2);
-                font-family: inherit;
-                font-size: 0.9rem;
-                font-weight: 500;
-                text-decoration: none;
-                transition: all 0.25s;
-                display: inline-flex;
-                align-items: center;
-                gap: 0.5rem;
-            }
-            .btn-g:hover {
-                border-color: var(--accent);
-                color: var(--accent);
-                background: var(--accent-dim);
-                transform: translateY(-3px);
-            }
-            .hero-stats {
-                display: flex;
-                margin-top: 4rem;
-                position: relative;
-                z-index: 1;
-                border: 1px solid var(--border2);
-                border-radius: 14px;
-                overflow: hidden;
-                background: var(--card);
-                backdrop-filter: blur(8px);
-                opacity: 0;
-                animation: up 0.9s 0.92s forwards;
-            }
-            .stat {
-                padding: 1.25rem 2rem;
-                text-align: center;
-                border-right: 1px solid var(--border2);
-            }
-            .stat:last-child {
-                border-right: none;
-            }
-            .stat-n {
-                font-family: "Outfit", sans-serif;
-                font-size: 1.9rem;
-                font-weight: 800;
-                color: var(--accent);
-                letter-spacing: -0.04em;
-            }
-            .stat-l {
-                font-size: 0.7rem;
-                color: var(--text3);
-                letter-spacing: 0.08em;
-                text-transform: uppercase;
-                margin-top: 0.2rem;
-            }
-            @keyframes up {
-                from {
-                    opacity: 0;
-                    transform: translateY(28px);
-                }
-                to {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-            }
+/* ═══ NAV ═══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:1rem 5%;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.scrolled{background:var(--nav-bg);border-color:var(--border2);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 
-            /* MARQUEE */
-            .mq-section {
-                padding: 50px 0;
-                overflow: hidden;
-                border-top: 1px solid var(--border2);
-                border-bottom: 1px solid var(--border2);
-                background: var(--surface);
-            }
-            .mq-label {
-                text-align: center;
-                font-size: 0.68rem;
-                letter-spacing: 0.14em;
-                text-transform: uppercase;
-                color: var(--text3);
-                margin-bottom: 1.5rem;
-            }
-            .mq-wrap {
-                position: relative;
-            }
-            .mq-wrap::before,
-            .mq-wrap::after {
-                content: "";
-                position: absolute;
-                top: 0;
-                bottom: 0;
-                width: 120px;
-                z-index: 1;
-                pointer-events: none;
-            }
-            .mq-wrap::before {
-                left: 0;
-                background: linear-gradient(90deg, var(--surface), transparent);
-            }
-            .mq-wrap::after {
-                right: 0;
-                background: linear-gradient(
-                    -90deg,
-                    var(--surface),
-                    transparent
-                );
-            }
-            .mq-track {
-                display: flex;
-                width: max-content;
-                animation: mq 30s linear infinite;
-            }
-            .mq-track:hover {
-                animation-play-state: paused;
-            }
-            @keyframes mq {
-                from {
-                    transform: translateX(0);
-                }
-                to {
-                    transform: translateX(-50%);
-                }
-            }
-            .tech {
-                display: flex;
-                align-items: center;
-                gap: 0.5rem;
-                padding: 0.5rem 1.5rem;
-                border-right: 1px solid var(--border2);
-                white-space: nowrap;
-                font-size: 0.82rem;
-                color: var(--text3);
-                font-weight: 500;
-                transition: color 0.2s;
-                cursor: default;
-            }
-            .tech:hover {
-                color: var(--accent);
-            }
-            .tech-ico {
-                font-size: 1rem;
-            }
+.logo{font-family:'Syne',sans-serif;font-size:1.42rem;font-weight:800;color:var(--text);text-decoration:none;letter-spacing:-.04em;display:flex;align-items:center;gap:9px}
+.logo-mark{width:30px;height:30px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;overflow:hidden;box-shadow:0 0 18px var(--accent-glow)}
+/* Shimmer on logo mark */
+.logo-mark::before{content:"";position:absolute;top:0;left:-65%;width:38%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);animation:shimmer 3.8s ease-in-out infinite;transform:skewX(-20deg)}
+@keyframes shimmer{0%{left:-65%}55%,100%{left:135%}}
+.logo-mark svg{position:relative;z-index:1}
+/* Think = white text, Edge = orange */
+.logo-think{color:var(--text)}
+.logo-edge{color:var(--accent)}
 
-            /* SECTIONS */
-            .sec {
-                padding: 100px 5%;
-            }
-            .sec-label {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.5rem;
-                font-size: 0.68rem;
-                font-weight: 700;
-                letter-spacing: 0.14em;
-                text-transform: uppercase;
-                color: var(--accent);
-                margin-bottom: 0.85rem;
-            }
-            .sec-label::before {
-                content: "";
-                width: 18px;
-                height: 2px;
-                background: var(--accent);
-                border-radius: 1px;
-                display: block;
-            }
-            .sec-title {
-                font-family: "Outfit", sans-serif;
-                font-size: clamp(2rem, 4.5vw, 3rem);
-                font-weight: 800;
-                letter-spacing: -0.04em;
-                line-height: 1.05;
-            }
-            .sec-sub {
-                color: var(--text2);
-                font-weight: 300;
-                margin-top: 0.85rem;
-                font-size: 0.95rem;
-                line-height: 1.75;
-                max-width: 520px;
-            }
+.nav-links{display:flex;align-items:center;gap:.1rem;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:.84rem;font-weight:500;padding:.44rem .9rem;border-radius:7px;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--text);background:var(--accent-dim)}
+.nav-controls{display:flex;align-items:center;gap:.5rem}
+.ctrl{background:var(--card);border:1px solid var(--border2);color:var(--text2);padding:.42rem .85rem;border-radius:7px;font-size:.75rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Syne',sans-serif;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:0}
+.ctrl:hover{border-color:var(--accent);color:var(--accent)}
+.nav-cta{background:var(--accent)!important;color:#fff!important;border:none!important;padding:.46rem 1.15rem!important;border-radius:7px;font-weight:600!important;box-shadow:0 3px 16px var(--accent-glow);transition:all .25s!important;font-family:'Syne',sans-serif}
+.nav-cta:hover{background:var(--accent2)!important;transform:translateY(-1px)!important;box-shadow:0 7px 26px var(--accent-glow)!important}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.burger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+.burger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
 
-            /* SERVICES */
-            #services {
-                background: var(--surface);
-                border-top: 1px solid var(--border2);
-                border-bottom: 1px solid var(--border2);
-            }
-            .sv-grid {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 1px;
-                background: var(--border2);
-                border: 1px solid var(--border2);
-                border-radius: 14px;
-                overflow: hidden;
-                margin-top: 3.5rem;
-            }
-            .sv-card {
-                background: var(--bg);
-                padding: 2.5rem 2.25rem;
-                position: relative;
-                overflow: hidden;
-                transition: background 0.3s;
-                cursor: default;
-            }
-            .sv-card::after {
-                content: "";
-                position: absolute;
-                top: -60px;
-                right: -60px;
-                width: 180px;
-                height: 180px;
-                background: radial-gradient(
-                    circle,
-                    var(--accent-dim),
-                    transparent 70%
-                );
-                opacity: 0;
-                transition: opacity 0.4s;
-            }
-            .sv-card:hover {
-                background: var(--card-hover);
-            }
-            .sv-card:hover::after {
-                opacity: 1;
-            }
-            .sv-no {
-                font-size: 0.68rem;
-                font-weight: 700;
-                letter-spacing: 0.12em;
-                color: var(--text3);
-                margin-bottom: 1.25rem;
-            }
-            .sv-ico {
-                width: 48px;
-                height: 48px;
-                border-radius: 10px;
-                background: var(--accent-dim);
-                border: 1px solid rgba(255, 101, 32, 0.2);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 1.4rem;
-                margin-bottom: 1.25rem;
-                transition: all 0.3s;
-            }
-            .sv-card:hover .sv-ico {
-                background: var(--accent);
-                border-color: var(--accent);
-                box-shadow: 0 0 24px rgba(255, 101, 32, 0.3);
-                transform: scale(1.08) rotate(-3deg);
-            }
-            .sv-name {
-                font-family: "Outfit", sans-serif;
-                font-size: 1.08rem;
-                font-weight: 700;
-                margin-bottom: 0.65rem;
-                letter-spacing: -0.02em;
-            }
-            .sv-desc {
-                font-size: 0.875rem;
-                color: var(--text2);
-                line-height: 1.7;
-            }
-            .sv-tags {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 0.4rem;
-                margin-top: 1.25rem;
-            }
-            .tag {
-                font-size: 0.66rem;
-                font-weight: 700;
-                letter-spacing: 0.06em;
-                padding: 0.25rem 0.65rem;
-                border-radius: 4px;
-                border: 1px solid var(--border);
-                color: var(--text3);
-                text-transform: uppercase;
-            }
+/* ═══ HERO ═══ */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:130px 5% 90px;position:relative;overflow:hidden}
+.hero-mesh{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 65% 55% at 15% 25%,rgba(255,107,35,.1),transparent),radial-gradient(ellipse 55% 45% at 85% 75%,rgba(255,154,92,.07),transparent),radial-gradient(ellipse 40% 50% at 50% 50%,rgba(255,107,35,.04),transparent);animation:meshPulse 20s ease-in-out infinite alternate}
+@keyframes meshPulse{from{transform:scale(1)}to{transform:scale(1.07)}}
+#hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--border3) 1px,transparent 1px),linear-gradient(90deg,var(--border3) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 85% 75% at 50% 50%,black 5%,transparent 100%);pointer-events:none}
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(90px)}
+.orb-a{width:600px;height:600px;top:-160px;left:-160px;background:radial-gradient(circle,rgba(255,107,35,.14),transparent 70%);animation:floatA 18s ease-in-out infinite alternate}
+.orb-b{width:420px;height:420px;bottom:-100px;right:-120px;background:radial-gradient(circle,rgba(255,154,92,.1),transparent 70%);animation:floatB 15s ease-in-out infinite alternate}
+.orb-c{width:240px;height:240px;top:38%;right:14%;background:radial-gradient(circle,rgba(255,107,35,.07),transparent 70%);animation:floatA 11s ease-in-out infinite alternate}
+@keyframes floatA{from{transform:translate(0,0)}to{transform:translate(40px,28px)}}
+@keyframes floatB{from{transform:translate(0,0)}to{transform:translate(-28px,-36px)}}
 
-            /* PROJECTS */
-            #projects {
-                background: var(--bg);
-            }
-            .pj-grid {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                gap: 1.25rem;
-                margin-top: 3.5rem;
-            }
-            .pj-card {
-                background: var(--card);
-                border: 1px solid var(--border2);
-                border-radius: 14px;
-                overflow: hidden;
-                cursor: pointer;
-                transition: all 0.35s;
-                position: relative;
-            }
-            .pj-card:hover {
-                border-color: rgba(255, 101, 32, 0.5);
-                transform: translateY(-7px);
-                box-shadow: 0 24px 60px rgba(255, 101, 32, 0.15);
-            }
-            .pj-thumb {
-                height: 175px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                position: relative;
-                overflow: hidden;
-            }
-            .pj-thumb-ico {
-                font-size: 3.5rem;
-                position: relative;
-                z-index: 1;
-                transition: transform 0.3s;
-            }
-            .pj-card:hover .pj-thumb-ico {
-                transform: scale(1.15);
-            }
-            .pj-overlay {
-                position: absolute;
-                inset: 0;
-                background: rgba(255, 101, 32, 0.88);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                opacity: 0;
-                transition: opacity 0.3s;
-                font-size: 0.78rem;
-                font-weight: 700;
-                letter-spacing: 0.08em;
-                text-transform: uppercase;
-                color: #fff;
-                gap: 0.4rem;
-            }
-            .pj-card:hover .pj-overlay {
-                opacity: 1;
-            }
-            .pj-body {
-                padding: 1.4rem;
-            }
-            .pj-cat {
-                font-size: 0.65rem;
-                font-weight: 700;
-                letter-spacing: 0.12em;
-                text-transform: uppercase;
-                color: var(--accent);
-                margin-bottom: 0.45rem;
-            }
-            .pj-title {
-                font-family: "Outfit", sans-serif;
-                font-size: 0.98rem;
-                font-weight: 700;
-                letter-spacing: -0.02em;
-                margin-bottom: 0.45rem;
-            }
-            .pj-short {
-                font-size: 0.8rem;
-                color: var(--text2);
-                line-height: 1.6;
-            }
-            .pj-meta {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                margin-top: 0.9rem;
-                padding-top: 0.9rem;
-                border-top: 1px solid var(--border2);
-                font-size: 0.7rem;
-                color: var(--text3);
-            }
-            .pj-arr {
-                width: 28px;
-                height: 28px;
-                border-radius: 50%;
-                background: var(--accent-dim);
-                border: 1px solid rgba(255, 101, 32, 0.25);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: var(--accent);
-                font-size: 0.8rem;
-                transition: all 0.25s;
-            }
-            .pj-card:hover .pj-arr {
-                background: var(--accent);
-                color: #fff;
-                box-shadow: 0 0 18px rgba(255, 101, 32, 0.4);
-            }
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.55rem;background:var(--accent-dim);border:1px solid rgba(255,107,35,.3);padding:.36rem 1.05rem;border-radius:100px;font-family:'Syne',sans-serif;font-size:.67rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent2);margin-bottom:1.9rem;position:relative;z-index:1;opacity:0;animation:slideUp .8s .18s forwards}
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:pulsate 2.2s ease-in-out infinite}
+@keyframes pulsate{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.6);opacity:.45}}
 
-            /* POPUP */
-            .popup-ov {
-                position: fixed;
-                inset: 0;
-                z-index: 500;
-                background: rgba(0, 0, 0, 0.75);
-                backdrop-filter: blur(10px);
-                -webkit-backdrop-filter: blur(10px);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 1.5rem;
-                opacity: 0;
-                visibility: hidden;
-                transition: all 0.3s;
-            }
-            .popup-ov.on {
-                opacity: 1;
-                visibility: visible;
-            }
-            .popup-box {
-                background: var(--popup-bg);
-                border: 1px solid var(--border2);
-                border-radius: 20px;
-                max-width: 680px;
-                width: 100%;
-                max-height: 90vh;
-                overflow-y: auto;
-                transform: scale(0.92) translateY(20px);
-                transition: transform 0.38s cubic-bezier(0.19, 1, 0.22, 1);
-                position: relative;
-            }
-            .popup-ov.on .popup-box {
-                transform: scale(1) translateY(0);
-            }
-            .popup-hd {
-                height: 220px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                border-radius: 19px 19px 0 0;
-                overflow: hidden;
-                position: relative;
-            }
-            .popup-x {
-                position: absolute;
-                top: 1rem;
-                right: 1rem;
-                width: 36px;
-                height: 36px;
-                border-radius: 50%;
-                background: rgba(0, 0, 0, 0.45);
-                border: none;
-                color: #fff;
-                font-size: 1rem;
-                cursor: pointer;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                transition: background 0.2s;
-                z-index: 1;
-            }
-            .popup-x:hover {
-                background: var(--accent);
-            }
-            .popup-bd {
-                padding: 2rem 2.25rem 2.5rem;
-            }
-            .popup-cat {
-                font-size: 0.68rem;
-                font-weight: 700;
-                letter-spacing: 0.12em;
-                text-transform: uppercase;
-                color: var(--accent);
-                margin-bottom: 0.5rem;
-            }
-            .popup-title {
-                font-family: "Outfit", sans-serif;
-                font-size: 1.65rem;
-                font-weight: 800;
-                letter-spacing: -0.04em;
-                margin-bottom: 1rem;
-            }
-            .popup-desc {
-                font-size: 0.9rem;
-                color: var(--text2);
-                line-height: 1.78;
-                margin-bottom: 1.5rem;
-            }
-            .popup-ig {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 0.85rem;
-                margin-bottom: 1.5rem;
-            }
-            .popup-ii {
-                background: var(--card);
-                border: 1px solid var(--border2);
-                border-radius: 9px;
-                padding: 0.85rem 1rem;
-            }
-            .popup-il {
-                font-size: 0.62rem;
-                font-weight: 700;
-                letter-spacing: 0.1em;
-                text-transform: uppercase;
-                color: var(--text3);
-                margin-bottom: 0.25rem;
-            }
-            .popup-iv {
-                font-size: 0.88rem;
-                font-weight: 600;
-                color: var(--text);
-            }
-            .popup-stack {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 0.4rem;
-            }
-            .sb {
-                background: var(--accent-dim);
-                border: 1px solid rgba(255, 101, 32, 0.22);
-                color: var(--accent);
-                font-size: 0.7rem;
-                font-weight: 700;
-                padding: 0.28rem 0.7rem;
-                border-radius: 5px;
-                letter-spacing: 0.04em;
-            }
-            .popup-res {
-                margin-top: 1.5rem;
-                padding: 1.25rem;
-                background: var(--accent-dim);
-                border: 1px solid rgba(255, 101, 32, 0.15);
-                border-radius: 11px;
-            }
-            .popup-res-t {
-                font-size: 0.7rem;
-                font-weight: 700;
-                letter-spacing: 0.1em;
-                text-transform: uppercase;
-                color: var(--accent);
-                margin-bottom: 0.75rem;
-            }
-            .res-item {
-                display: flex;
-                align-items: flex-start;
-                gap: 0.6rem;
-                font-size: 0.85rem;
-                color: var(--text2);
-                line-height: 1.55;
-                margin-bottom: 0.4rem;
-            }
-            .res-item:last-child {
-                margin-bottom: 0;
-            }
-            .res-d {
-                width: 5px;
-                height: 5px;
-                border-radius: 50%;
-                background: var(--accent);
-                flex-shrink: 0;
-                margin-top: 6px;
-            }
+/* Headline — Syne 800 display + Instrument Serif italic accent */
+.hero-h{font-family:'Syne',sans-serif;font-size:clamp(2.9rem,7.5vw,6.4rem);font-weight:800;line-height:.97;letter-spacing:-.045em;max-width:980px;position:relative;z-index:1;opacity:0;animation:slideUp .9s .32s forwards}
+.serif-it{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
+/* Orange gradient text for the primary statement */
+.orange-grad{background:linear-gradient(110deg,var(--accent) 0%,var(--accent2) 55%,var(--accent3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.line-under{display:inline-block;position:relative}
+.line-under::after{content:"";position:absolute;bottom:-4px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;transform:scaleX(0);transform-origin:left;animation:growLine .7s 1.25s forwards}
+@keyframes growLine{to{transform:scaleX(1)}}
 
-            /* PROCESS */
-            #process {
-                background: var(--surface);
-                border-top: 1px solid var(--border2);
-                border-bottom: 1px solid var(--border2);
-            }
-            .proc-steps {
-                display: grid;
-                grid-template-columns: repeat(4, 1fr);
-                gap: 1px;
-                background: var(--border2);
-                border: 1px solid var(--border2);
-                border-radius: 14px;
-                overflow: hidden;
-                margin-top: 3.5rem;
-            }
-            .proc-step {
-                background: var(--bg);
-                padding: 2rem 1.75rem;
-                position: relative;
-                transition: background 0.3s;
-            }
-            .proc-step:hover {
-                background: var(--card-hover);
-            }
-            .proc-n {
-                font-family: "Outfit", sans-serif;
-                font-size: 2.8rem;
-                font-weight: 800;
-                letter-spacing: -0.06em;
-                line-height: 1;
-                margin-bottom: 1.25rem;
-                color: var(--border);
-                transition: color 0.3s;
-            }
-            .proc-step:hover .proc-n {
-                color: var(--accent);
-            }
-            .proc-t {
-                font-family: "Outfit", sans-serif;
-                font-size: 0.95rem;
-                font-weight: 700;
-                margin-bottom: 0.6rem;
-                letter-spacing: -0.01em;
-            }
-            .proc-d {
-                font-size: 0.82rem;
-                color: var(--text2);
-                line-height: 1.65;
-            }
+.hero-sub{font-size:clamp(.95rem,1.8vw,1.1rem);color:var(--text2);max-width:545px;margin:1.85rem auto 0;font-weight:400;line-height:1.82;position:relative;z-index:1;opacity:0;animation:slideUp .9s .5s forwards}
+.hero-btns{display:flex;gap:.85rem;flex-wrap:wrap;justify-content:center;margin-top:2.5rem;position:relative;z-index:1;opacity:0;animation:slideUp .9s .66s forwards}
 
-            /* WHY */
-            #why {
-                background: var(--bg);
-            }
-            .why-g {
-                display: grid;
-                grid-template-columns: 1fr 1.1fr;
-                gap: 4.5rem;
-                align-items: center;
-                max-width: 1100px;
-                margin: 0 auto;
-            }
-            .mc {
-                display: flex;
-                flex-direction: column;
-                gap: 1rem;
-            }
-            .mc-item {
-                background: var(--card);
-                border: 1px solid var(--border2);
-                border-radius: 12px;
-                padding: 1.35rem 1.5rem;
-                display: flex;
-                align-items: center;
-                gap: 1.25rem;
-                position: relative;
-                overflow: hidden;
-                transition: all 0.3s;
-            }
-            .mc-item::before {
-                content: "";
-                position: absolute;
-                left: 0;
-                top: 0;
-                bottom: 0;
-                width: 3px;
-                background: linear-gradient(
-                    180deg,
-                    var(--accent),
-                    var(--accent2)
-                );
-                border-radius: 3px 0 0 3px;
-            }
-            .mc-item:hover {
-                border-color: rgba(255, 101, 32, 0.3);
-                transform: translateX(7px);
-                box-shadow: 0 4px 24px rgba(255, 101, 32, 0.1);
-            }
-            .mc-e {
-                font-size: 1.55rem;
-                flex-shrink: 0;
-            }
-            .mc-v {
-                font-family: "Outfit", sans-serif;
-                font-size: 1.3rem;
-                font-weight: 800;
-                color: var(--accent);
-                letter-spacing: -0.04em;
-                line-height: 1;
-            }
-            .mc-t {
-                font-size: 0.78rem;
-                color: var(--text2);
-                margin-top: 0.22rem;
-            }
-            .why-pts {
-                margin-top: 2rem;
-                display: flex;
-                flex-direction: column;
-                gap: 0.85rem;
-            }
-            .why-pt {
-                display: flex;
-                gap: 1rem;
-                align-items: flex-start;
-                padding: 1rem;
-                border-radius: 10px;
-                border: 1px solid transparent;
-                transition: all 0.3s;
-            }
-            .why-pt:hover {
-                background: var(--card);
-                border-color: var(--border2);
-            }
-            .why-ico {
-                width: 34px;
-                height: 34px;
-                border-radius: 8px;
-                flex-shrink: 0;
-                background: var(--accent-dim);
-                border: 1px solid rgba(255, 101, 32, 0.25);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 0.9rem;
-                margin-top: 1px;
-            }
-            .why-pt-t {
-                font-size: 0.9rem;
-                font-weight: 600;
-                margin-bottom: 0.18rem;
-            }
-            .why-pt-d {
-                font-size: 0.82rem;
-                color: var(--text2);
-                line-height: 1.6;
-            }
+.btn-p{background:var(--accent);color:#fff;padding:.9rem 2.1rem;border-radius:9px;font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;text-decoration:none;transition:all .25s;box-shadow:0 4px 22px var(--accent-glow);display:inline-flex;align-items:center;gap:.5rem}
+.btn-p:hover{background:var(--accent2);transform:translateY(-3px);box-shadow:0 12px 38px var(--accent-glow)}
+.btn-g{background:transparent;color:var(--text);padding:.9rem 2.1rem;border-radius:9px;border:1px solid var(--border2);font-family:'Instrument Sans',sans-serif;font-size:.88rem;font-weight:500;text-decoration:none;transition:all .25s;display:inline-flex;align-items:center;gap:.5rem}
+.btn-g:hover{border-color:var(--accent);color:var(--accent2);background:var(--accent-dim);transform:translateY(-3px)}
 
-            /* CTA */
-            #cta {
-                background: var(--surface);
-                border-top: 1px solid var(--border2);
-                text-align: center;
-                padding: 120px 5%;
-                position: relative;
-                overflow: hidden;
-            }
-            .cta-in {
-                position: relative;
-                z-index: 1;
-            }
-            .cta-t {
-                font-family: "Outfit", sans-serif;
-                font-size: clamp(2rem, 5.5vw, 4rem);
-                font-weight: 800;
-                letter-spacing: -0.05em;
-                line-height: 1.04;
-                margin-bottom: 1.25rem;
-            }
-            .cta-s {
-                color: var(--text2);
-                font-size: 1rem;
-                font-weight: 300;
-                margin-bottom: 2.5rem;
-                max-width: 480px;
-                margin-left: auto;
-                margin-right: auto;
-                line-height: 1.75;
-            }
-            .cta-f {
-                display: flex;
-                gap: 0.6rem;
-                max-width: 440px;
-                margin: 0 auto;
-            }
-            .cta-in-f {
-                flex: 1;
-                background: var(--card);
-                border: 1px solid var(--border2);
-                border-radius: 8px;
-                padding: 0.9rem 1.1rem;
-                color: var(--text);
-                font-family: inherit;
-                font-size: 0.9rem;
-                outline: none;
-                transition:
-                    border-color 0.25s,
-                    box-shadow 0.25s;
-            }
-            .cta-in-f::placeholder {
-                color: var(--text3);
-            }
-            .cta-in-f:focus {
-                border-color: var(--accent);
-                box-shadow: 0 0 0 3px rgba(255, 101, 32, 0.1);
-            }
-            .cta-sub-btn {
-                background: var(--accent);
-                color: #fff;
-                border: none;
-                padding: 0.9rem 1.5rem;
-                border-radius: 8px;
-                font-family: inherit;
-                font-size: 0.9rem;
-                font-weight: 600;
-                cursor: pointer;
-                white-space: nowrap;
-                transition: all 0.25s;
-                box-shadow: 0 4px 20px rgba(255, 101, 32, 0.35);
-            }
-            .cta-sub-btn:hover {
-                background: var(--accent2);
-                transform: translateY(-2px);
-                box-shadow: 0 8px 32px rgba(255, 101, 32, 0.5);
-            }
-            .cta-note {
-                margin-top: 1rem;
-                font-size: 0.78rem;
-                color: var(--text3);
-            }
-            .cta-note a {
-                color: var(--accent);
-                text-decoration: none;
-            }
-            .cta-note a:hover {
-                text-decoration: underline;
-            }
+.hero-stats{display:flex;margin-top:4rem;gap:.7rem;flex-wrap:wrap;justify-content:center;position:relative;z-index:1;opacity:0;animation:slideUp .9s .86s forwards}
+.stat{background:var(--card);border:1px solid var(--border2);border-radius:13px;padding:1.2rem 1.8rem;text-align:center;backdrop-filter:blur(8px);transition:all .3s;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent-mid),transparent);opacity:0;transition:opacity .3s}
+.stat:hover{border-color:var(--border);transform:translateY(-4px)}
+.stat:hover::before{opacity:1}
+.stat-n{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--accent);letter-spacing:-.055em}
+.stat-l{font-size:.64rem;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-top:.25rem;font-family:'Syne',sans-serif;font-weight:600}
 
-            /* FOOTER */
-            footer {
-                background: var(--bg);
-                border-top: 1px solid var(--border2);
-                padding: 2.25rem 5%;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                flex-wrap: wrap;
-                gap: 1rem;
-            }
-            .fl {
-                font-family: "Outfit", sans-serif;
-                font-size: 1.1rem;
-                font-weight: 800;
-                color: var(--text);
-                text-decoration: none;
-                letter-spacing: -0.03em;
-            }
-            .fl em {
-                color: var(--accent);
-                font-style: normal;
-            }
-            .fc {
-                font-size: 0.78rem;
-                color: var(--text3);
-            }
-            .fls {
-                display: flex;
-                gap: 1.5rem;
-            }
-            .fls a {
-                font-size: 0.78rem;
-                color: var(--text2);
-                text-decoration: none;
-                transition: color 0.2s;
-            }
-            .fls a:hover {
-                color: var(--accent);
-            }
+@keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
 
-            /* REVEAL */
-            .rev {
-                opacity: 0;
-                transform: translateY(32px);
-                transition:
-                    opacity 0.75s ease,
-                    transform 0.75s ease;
-            }
-            .rev.on {
-                opacity: 1;
-                transform: translateY(0);
-            }
+/* ═══ MARQUEE ═══ */
+.mq-section{padding:50px 0;overflow:hidden;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);background:var(--surface)}
+.mq-label{text-align:center;font-family:'Syne',sans-serif;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);margin-bottom:1.5rem;font-weight:600}
+.mq-wrap{position:relative}
+.mq-wrap::before,.mq-wrap::after{content:"";position:absolute;top:0;bottom:0;width:130px;z-index:1;pointer-events:none}
+.mq-wrap::before{left:0;background:linear-gradient(90deg,var(--surface),transparent)}
+.mq-wrap::after{right:0;background:linear-gradient(-90deg,var(--surface),transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 30s linear infinite}
+.mq-track:hover{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tech{display:flex;align-items:center;gap:.55rem;padding:.5rem 1.55rem;border-right:1px solid var(--border2);white-space:nowrap;font-size:.8rem;color:var(--text3);font-weight:500;transition:color .2s;cursor:default}
+.tech:hover{color:var(--accent2)}
+.tech-ico{width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tech-ico svg{width:15px;height:15px;fill:currentColor;opacity:.65}
 
-            /* SCROLLBAR */
-            ::-webkit-scrollbar {
-                width: 5px;
-            }
-            ::-webkit-scrollbar-track {
-                background: var(--bg);
-            }
-            ::-webkit-scrollbar-thumb {
-                background: var(--border);
-                border-radius: 3px;
-            }
-            ::-webkit-scrollbar-thumb:hover {
-                background: var(--accent);
-            }
+/* ═══ SECTIONS SHARED ═══ */
+.sec{padding:104px 5%}
+.sec-label{display:inline-flex;align-items:center;gap:.5rem;font-family:'Syne',sans-serif;font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2);margin-bottom:.85rem}
+.sec-label-line{width:18px;height:1.5px;background:var(--accent);border-radius:1px;display:block;flex-shrink:0}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,4vw,2.85rem);font-weight:800;letter-spacing:-.045em;line-height:1.04}
+.sec-sub{color:var(--text2);font-weight:400;margin-top:.85rem;font-size:.93rem;line-height:1.8;max-width:500px}
 
-            /* RESPONSIVE */
-            @media (max-width: 1024px) {
-                .pj-grid {
-                    grid-template-columns: repeat(2, 1fr);
-                }
-                .proc-steps {
-                    grid-template-columns: repeat(2, 1fr);
-                }
-                .why-g {
-                    grid-template-columns: 1fr;
-                    gap: 3rem;
-                }
-            }
-            @media (max-width: 768px) {
-                .sv-grid {
-                    grid-template-columns: 1fr;
-                }
-                .nav-links {
-                    display: none;
-                }
-                .burger {
-                    display: flex;
-                }
-                .nav-links.open {
-                    display: flex;
-                    flex-direction: column;
-                    position: fixed;
-                    top: 0;
-                    left: 0;
-                    right: 0;
-                    background: var(--nav-bg);
-                    padding: 5.5rem 5% 2.5rem;
-                    border-bottom: 1px solid var(--border2);
-                    gap: 0.25rem;
-                    z-index: 250;
-                    backdrop-filter: blur(20px);
-                    -webkit-backdrop-filter: blur(20px);
-                }
-                .nav-links.open a {
-                    padding: 0.75rem 1rem;
-                    font-size: 1rem;
-                }
-                .hero-stats {
-                    flex-direction: column;
-                }
-                .stat {
-                    border-right: none !important;
-                    border-bottom: 1px solid var(--border2);
-                }
-                .stat:last-child {
-                    border-bottom: none;
-                }
-                .popup-ig {
-                    grid-template-columns: 1fr;
-                }
-            }
-            @media (max-width: 580px) {
-                .pj-grid {
-                    grid-template-columns: 1fr;
-                }
-                .proc-steps {
-                    grid-template-columns: 1fr;
-                }
-                .cta-f {
-                    flex-direction: column;
-                }
-                footer {
-                    flex-direction: column;
-                    text-align: center;
-                }
-                .fls {
-                    justify-content: center;
-                }
-            }
-        </style>
-    </head>
-    <body>
-        <div
-            class="cursor"
-            id="cur"
-        ></div>
-        <div
-            class="cursor-ring"
-            id="curRing"
-        ></div>
+/* ═══ SERVICES ═══ */
+#services{background:var(--surface);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)}
+.sv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border2);border:1px solid var(--border2);border-radius:16px;overflow:hidden;margin-top:3.5rem}
+.sv-card{background:var(--bg);padding:2.55rem 2.3rem;position:relative;overflow:hidden;transition:background .3s;cursor:default}
+.sv-card::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,var(--accent-dim),transparent 70%);top:-90px;right:-90px;opacity:0;transition:opacity .5s}
+.sv-card:hover{background:var(--card-hover)}
+.sv-card:hover::before{opacity:1}
+.sv-no{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.15em;color:var(--text3);margin-bottom:1.4rem}
+.sv-icon{width:50px;height:50px;border-radius:11px;background:var(--accent-dim);border:1px solid rgba(255,107,35,.2);display:flex;align-items:center;justify-content:center;margin-bottom:1.4rem;transition:all .35s}
+.sv-icon svg{width:23px;height:23px;stroke:var(--accent);fill:none;stroke-width:1.6;transition:stroke .35s}
+.sv-card:hover .sv-icon{background:var(--accent);border-color:var(--accent);box-shadow:0 0 28px var(--accent-glow);transform:scale(1.1) rotate(-4deg)}
+.sv-card:hover .sv-icon svg{stroke:#fff}
+.sv-name{font-family:'Syne',sans-serif;font-size:1.04rem;font-weight:700;margin-bottom:.62rem;letter-spacing:-.025em}
+.sv-desc{font-size:.865rem;color:var(--text2);line-height:1.76}
+.sv-tags{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:1.25rem}
+.tag{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.07em;padding:.22rem .62rem;border-radius:4px;border:1px solid var(--border);color:var(--text3);text-transform:uppercase}
 
-        <!-- NAV -->
-        <nav id="nav">
-            <a
-                href="#"
-                class="logo"
-                >Think<em>Edge</em><span class="logo-dot"></span
-            ></a>
-            <ul
-                class="nav-links"
-                id="navLinks"
-            >
-                <li>
-                    <a
-                        href="#services"
-                        data-i="nav.svc"
-                        >Layanan</a
-                    >
-                </li>
-                <li>
-                    <a
-                        href="#projects"
-                        data-i="nav.prj"
-                        >Proyek</a
-                    >
-                </li>
-                <li>
-                    <a
-                        href="#process"
-                        data-i="nav.prc"
-                        >Proses</a
-                    >
-                </li>
-                <li>
-                    <a
-                        href="#why"
-                        data-i="nav.why"
-                        >Mengapa Kami</a
-                    >
-                </li>
-                <li>
-                    <a
-                        href="#cta"
-                        class="nav-cta"
-                        data-i="nav.cta"
-                        >Konsultasi Gratis</a
-                    >
-                </li>
-            </ul>
-            <div class="nav-controls">
-                <button
-                    class="ctrl"
-                    id="langBtn"
-                    onclick="toggleLang()"
-                >
-                    EN
-                </button>
-                <button
-                    class="ctrl ctrl-icon"
-                    id="themeBtn"
-                    onclick="toggleTheme()"
-                >
-                    ☀️
-                </button>
-                <button
-                    class="burger"
-                    id="burger"
-                    onclick="toggleNav()"
-                >
-                    <span></span><span></span><span></span>
-                </button>
-            </div>
-        </nav>
+/* ═══ PROJECTS ═══ */
+#projects{background:var(--bg)}
+.pj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3.5rem}
+.pj-card{background:var(--card);border:1px solid var(--border2);border-radius:15px;overflow:hidden;cursor:pointer;transition:all .36s;position:relative}
+.pj-card:hover{border-color:rgba(255,107,35,.45);transform:translateY(-7px);box-shadow:0 26px 64px rgba(255,107,35,.14)}
+.pj-thumb{height:172px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.pj-thumb-icon{width:62px;height:62px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;transition:transform .32s,box-shadow .32s}
+.pj-thumb-icon svg{width:28px;height:28px;stroke:rgba(255,255,255,.88);fill:none;stroke-width:1.5}
+.pj-card:hover .pj-thumb-icon{transform:scale(1.1);box-shadow:0 0 36px rgba(255,255,255,.14)}
+.pj-overlay{position:absolute;inset:0;background:rgba(255,107,35,.86);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .28s;font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;gap:.45rem}
+.pj-card:hover .pj-overlay{opacity:1}
+.pj-body{padding:1.35rem}
+.pj-cat{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent2);margin-bottom:.42rem}
+.pj-title{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:-.025em;margin-bottom:.42rem}
+.pj-short{font-size:.78rem;color:var(--text2);line-height:1.65}
+.pj-meta{display:flex;justify-content:space-between;align-items:center;margin-top:.88rem;padding-top:.88rem;border-top:1px solid var(--border2);font-size:.67rem;color:var(--text3);font-family:'Syne',sans-serif}
+.pj-arr{width:28px;height:28px;border-radius:50%;background:var(--accent-dim);border:1px solid rgba(255,107,35,.25);display:flex;align-items:center;justify-content:center;color:var(--accent);transition:all .24s}
+.pj-card:hover .pj-arr{background:var(--accent);color:#fff;box-shadow:0 0 16px var(--accent-glow)}
 
-        <!-- HERO -->
-        <section id="hero">
-            <div class="orb orb-1"></div>
-            <div class="orb orb-2"></div>
-            <div class="orb orb-3"></div>
-            <div class="hero-eyebrow">
-                <span class="pulse"></span
-                ><span data-i="hero.badge"
-                    >IT Consulting · AI · System Development</span
-                >
-            </div>
-            <h1 class="hero-h">
-                <span data-i="hero.t1">Bisnis Anda Butuh</span><br />
-                <span
-                    class="orange"
-                    data-i="hero.t2"
-                    >Teknologi yang Berpikir.</span
-                ><br />
-                <span
-                    class="it line"
-                    data-i="hero.t3"
-                    >Kami Wujudkan.</span
-                >
-            </h1>
-            <p
-                class="hero-sub"
-                data-i="hero.sub"
-            >
-                ThinkEdge menghadirkan solusi IT end-to-end — dari sistem
-                bisnis, pengembangan aplikasi, hingga AI & Machine Learning —
-                dirancang khusus untuk akselerasi pertumbuhan perusahaan Anda.
-            </p>
-            <div class="hero-btns">
-                <a
-                    href="#cta"
-                    class="btn-p"
-                    ><span data-i="hero.cta1">Mulai Konsultasi</span> →</a
-                >
-                <a
-                    href="#projects"
-                    class="btn-g"
-                    ><span data-i="hero.cta2">Lihat Proyek Kami</span></a
-                >
-            </div>
-            <div class="hero-stats">
-                <div class="stat">
-                    <div
-                        class="stat-n"
-                        data-counter="120"
-                        data-suffix="+"
-                    >
-                        0
-                    </div>
-                    <div
-                        class="stat-l"
-                        data-i="hero.s1"
-                    >
-                        Proyek Selesai
-                    </div>
-                </div>
-                <div class="stat">
-                    <div
-                        class="stat-n"
-                        data-counter="98"
-                        data-suffix="%"
-                    >
-                        0
-                    </div>
-                    <div
-                        class="stat-l"
-                        data-i="hero.s2"
-                    >
-                        Kepuasan Klien
-                    </div>
-                </div>
-                <div class="stat">
-                    <div
-                        class="stat-n"
-                        data-counter="8"
-                        data-suffix="+"
-                    >
-                        0
-                    </div>
-                    <div
-                        class="stat-l"
-                        data-i="hero.s3"
-                    >
-                        Tahun Pengalaman
-                    </div>
-                </div>
-                <div class="stat">
-                    <div
-                        class="stat-n"
-                        data-counter="50"
-                        data-suffix="+"
-                    >
-                        0
-                    </div>
-                    <div
-                        class="stat-l"
-                        data-i="hero.s4"
-                    >
-                        Enterprise Klien
-                    </div>
-                </div>
-            </div>
-        </section>
+/* ═══ POPUP ═══ */
+.popup-ov{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;visibility:hidden;transition:all .28s}
+.popup-ov.on{opacity:1;visibility:visible}
+.popup-box{background:var(--popup-bg);border:1px solid var(--border2);border-radius:20px;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;transform:scale(.92) translateY(20px);transition:transform .38s cubic-bezier(.18,1,.22,1)}
+.popup-ov.on .popup-box{transform:scale(1) translateY(0)}
+.popup-hd{height:220px;display:flex;align-items:center;justify-content:center;border-radius:19px 19px 0 0;overflow:hidden;position:relative}
+.popup-hd-icon{width:78px;height:78px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+.popup-hd-icon svg{width:36px;height:36px;stroke:rgba(255,255,255,.9);fill:none;stroke-width:1.4}
+.popup-x{position:absolute;top:1rem;right:1rem;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.42);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:1}
+.popup-x:hover{background:var(--accent)}
+.popup-bd{padding:2rem 2.25rem 2.5rem}
+.popup-cat{font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent2);margin-bottom:.48rem}
+.popup-title{font-family:'Syne',sans-serif;font-size:1.58rem;font-weight:800;letter-spacing:-.045em;margin-bottom:.95rem}
+.popup-desc{font-size:.88rem;color:var(--text2);line-height:1.8;margin-bottom:1.4rem}
+.popup-ig{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.4rem}
+.popup-ii{background:var(--card);border:1px solid var(--border2);border-radius:9px;padding:.82rem 1rem}
+.popup-il{font-family:'Syne',sans-serif;font-size:.59rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:.22rem}
+.popup-iv{font-size:.86rem;font-weight:600;color:var(--text)}
+.popup-stack{display:flex;flex-wrap:wrap;gap:.38rem}
+.sb{background:var(--accent-dim);border:1px solid rgba(255,107,35,.22);color:var(--accent2);font-family:'Syne',sans-serif;font-size:.64rem;font-weight:700;padding:.24rem .65rem;border-radius:4px;letter-spacing:.03em}
+.popup-res{margin-top:1.4rem;padding:1.2rem;background:var(--accent-dim);border:1px solid rgba(255,107,35,.14);border-radius:11px}
+.popup-res-t{font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
+.res-item{display:flex;align-items:flex-start;gap:.62rem;font-size:.84rem;color:var(--text2);line-height:1.55;margin-bottom:.4rem}
+.res-item:last-child{margin-bottom:0}
+.res-d{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:7px}
 
-        <!-- MARQUEE -->
-        <div class="mq-section">
-            <div
-                class="mq-label"
-                data-i="mq.label"
-            >
-                Stack & Teknologi yang Kami Kuasai
-            </div>
-            <div class="mq-wrap">
-                <div
-                    class="mq-track"
-                    id="mqTrack"
-                >
-                    <div class="tech">
-                        <span class="tech-ico">🐍</span>Python
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">🔥</span>PyTorch
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">🧠</span>TensorFlow
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">⚛️</span>React.js
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">🟢</span>Node.js
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">🐘</span>Laravel
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">🐋</span>Docker
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">☸️</span>Kubernetes
-                    </div>
-                    <div class="tech"><span class="tech-ico">☁️</span>AWS</div>
-                    <div class="tech"><span class="tech-ico">🌐</span>GCP</div>
-                    <div class="tech">
-                        <span class="tech-ico">🤖</span>OpenAI API
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">⛓️</span>LangChain
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">📱</span>Flutter
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">🗄️</span>PostgreSQL
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">⚡</span>FastAPI
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">🐍</span>Python
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">🔥</span>PyTorch
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">🧠</span>TensorFlow
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">⚛️</span>React.js
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">🟢</span>Node.js
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">🐘</span>Laravel
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">🐋</span>Docker
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">☸️</span>Kubernetes
-                    </div>
-                    <div class="tech"><span class="tech-ico">☁️</span>AWS</div>
-                    <div class="tech"><span class="tech-ico">🌐</span>GCP</div>
-                    <div class="tech">
-                        <span class="tech-ico">🤖</span>OpenAI API
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">⛓️</span>LangChain
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">📱</span>Flutter
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">🗄️</span>PostgreSQL
-                    </div>
-                    <div class="tech">
-                        <span class="tech-ico">⚡</span>FastAPI
-                    </div>
-                </div>
-            </div>
-        </div>
+/* ═══ PROCESS ═══ */
+#process{background:var(--surface);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)}
+.proc-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border2);border:1px solid var(--border2);border-radius:16px;overflow:hidden;margin-top:3.5rem}
+.proc-step{background:var(--bg);padding:2.2rem 1.75rem;position:relative;overflow:hidden;transition:background .3s}
+.proc-step::after{content:"";position:absolute;bottom:0;left:1.75rem;right:1.75rem;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .38s}
+.proc-step:hover{background:var(--card-hover)}
+.proc-step:hover::after{transform:scaleX(1)}
+.proc-num{font-family:'Syne',sans-serif;font-size:2.85rem;font-weight:800;letter-spacing:-.07em;line-height:1;margin-bottom:1.25rem;color:var(--border2);transition:color .32s}
+.proc-step:hover .proc-num{color:var(--accent)}
+.proc-icon{width:36px;height:36px;margin-bottom:.9rem;display:flex;align-items:center;justify-content:center}
+.proc-icon svg{width:24px;height:24px;stroke:var(--text3);fill:none;stroke-width:1.6;transition:stroke .3s}
+.proc-step:hover .proc-icon svg{stroke:var(--accent2)}
+.proc-t{font-family:'Syne',sans-serif;font-size:.92rem;font-weight:700;margin-bottom:.52rem;letter-spacing:-.02em}
+.proc-d{font-size:.8rem;color:var(--text2);line-height:1.7}
 
-        <!-- SERVICES -->
-        <section
-            id="services"
-            class="sec"
-        >
-            <div class="rev">
-                <span
-                    class="sec-label"
-                    data-i="svc.label"
-                    >Layanan</span
-                >
-                <h2
-                    class="sec-title"
-                    data-i="svc.title"
-                >
-                    Satu Partner.<br />Semua Kebutuhan IT.
-                </h2>
-                <p
-                    class="sec-sub"
-                    data-i="svc.sub"
-                >
-                    Dari konsultasi strategis hingga deployment — kami tangani
-                    end-to-end dengan metodologi proven dan tim berpengalaman.
-                </p>
-            </div>
-            <div class="sv-grid">
-                <div
-                    class="sv-card rev"
-                    style="transition-delay: 0.05s"
-                >
-                    <div class="sv-no">01</div>
-                    <div class="sv-ico">🧩</div>
-                    <div
-                        class="sv-name"
-                        data-i="s1.n"
-                    >
-                        Konsultasi IT Strategis
-                    </div>
-                    <p
-                        class="sv-desc"
-                        data-i="s1.d"
-                    >
-                        Analisis mendalam kebutuhan bisnis dan perancangan
-                        roadmap teknologi yang tepat sasaran, efisien, dan
-                        scalable untuk pertumbuhan jangka panjang.
-                    </p>
-                    <div class="sv-tags">
-                        <span class="tag">IT Assessment</span
-                        ><span class="tag">Roadmap</span
-                        ><span class="tag">Digital Strategy</span>
-                    </div>
-                </div>
-                <div
-                    class="sv-card rev"
-                    style="transition-delay: 0.12s"
-                >
-                    <div class="sv-no">02</div>
-                    <div class="sv-ico">⚙️</div>
-                    <div
-                        class="sv-name"
-                        data-i="s2.n"
-                    >
-                        Pengembangan Sistem & Aplikasi
-                    </div>
-                    <p
-                        class="sv-desc"
-                        data-i="s2.d"
-                    >
-                        Custom software, ERP, CRM, hingga platform SaaS. Sistem
-                        yang benar-benar sesuai alur kerja bisnis Anda — bukan
-                        template jadi.
-                    </p>
-                    <div class="sv-tags">
-                        <span class="tag">Web App</span
-                        ><span class="tag">Mobile</span
-                        ><span class="tag">ERP/CRM</span
-                        ><span class="tag">API</span>
-                    </div>
-                </div>
-                <div
-                    class="sv-card rev"
-                    style="transition-delay: 0.05s"
-                >
-                    <div class="sv-no">03</div>
-                    <div class="sv-ico">🤖</div>
-                    <div
-                        class="sv-name"
-                        data-i="s3.n"
-                    >
-                        AI & Machine Learning
-                    </div>
-                    <p
-                        class="sv-desc"
-                        data-i="s3.d"
-                    >
-                        Otomasi cerdas, prediksi bisnis, NLP, computer vision,
-                        integrasi LLM. Kami jadikan AI keunggulan kompetitif
-                        Anda.
-                    </p>
-                    <div class="sv-tags">
-                        <span class="tag">LLM</span
-                        ><span class="tag">Predictive AI</span
-                        ><span class="tag">NLP</span><span class="tag">CV</span>
-                    </div>
-                </div>
-                <div
-                    class="sv-card rev"
-                    style="transition-delay: 0.12s"
-                >
-                    <div class="sv-no">04</div>
-                    <div class="sv-ico">☁️</div>
-                    <div
-                        class="sv-name"
-                        data-i="s4.n"
-                    >
-                        Cloud & DevOps
-                    </div>
-                    <p
-                        class="sv-desc"
-                        data-i="s4.d"
-                    >
-                        Migrasi cloud, CI/CD pipeline, containerization, dan
-                        monitoring. Infrastruktur lebih andal, cepat, dan hemat
-                        biaya operasional.
-                    </p>
-                    <div class="sv-tags">
-                        <span class="tag">AWS/GCP</span
-                        ><span class="tag">Docker</span
-                        ><span class="tag">K8s</span
-                        ><span class="tag">CI/CD</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+/* ═══ WHY ═══ */
+#why{background:var(--bg)}
+.why-g{display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:center;max-width:1100px;margin:0 auto}
+.mc{display:flex;flex-direction:column;gap:1rem}
+.mc-item{background:var(--card);border:1px solid var(--border2);border-radius:13px;padding:1.3rem 1.45rem;display:flex;align-items:center;gap:1.2rem;position:relative;overflow:hidden;transition:all .28s}
+.mc-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2.5px;background:linear-gradient(180deg,var(--accent),var(--accent2));border-radius:2.5px 0 0 2.5px}
+.mc-item:hover{border-color:rgba(255,107,35,.3);transform:translateX(7px);box-shadow:0 4px 26px rgba(255,107,35,.1)}
+.mc-icon{width:42px;height:42px;flex-shrink:0;background:var(--accent-dim);border:1px solid rgba(255,107,35,.2);border-radius:11px;display:flex;align-items:center;justify-content:center;transition:all .28s}
+.mc-icon svg{width:19px;height:19px;stroke:var(--accent);fill:none;stroke-width:1.7;transition:stroke .28s}
+.mc-item:hover .mc-icon{background:var(--accent)}
+.mc-item:hover .mc-icon svg{stroke:#fff}
+.mc-v{font-family:'Syne',sans-serif;font-size:1.22rem;font-weight:800;color:var(--accent);letter-spacing:-.04em;line-height:1}
+.mc-t{font-size:.75rem;color:var(--text2);margin-top:.2rem}
+.why-pts{margin-top:2rem;display:flex;flex-direction:column;gap:.78rem}
+.why-pt{display:flex;gap:1rem;align-items:flex-start;padding:.95rem;border-radius:11px;border:1px solid transparent;transition:all .28s}
+.why-pt:hover{background:var(--card);border-color:var(--border2)}
+.why-ico{width:33px;height:33px;border-radius:8px;flex-shrink:0;background:var(--accent-dim);border:1px solid rgba(255,107,35,.25);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.why-ico svg{width:15px;height:15px;stroke:var(--accent);fill:none;stroke-width:1.8}
+.why-pt-t{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;margin-bottom:.16rem}
+.why-pt-d{font-size:.8rem;color:var(--text2);line-height:1.65}
 
-        <!-- PROJECTS -->
-        <section
-            id="projects"
-            class="sec"
-        >
-            <div
-                class="rev"
-                style="max-width: 600px"
-            >
-                <span
-                    class="sec-label"
-                    data-i="prj.label"
-                    >Proyek Unggulan</span
-                >
-                <h2
-                    class="sec-title"
-                    data-i="prj.title"
-                >
-                    Hasil Nyata.<br />Klien Puas.
-                </h2>
-                <p
-                    class="sec-sub"
-                    data-i="prj.sub"
-                >
-                    Beberapa proyek yang telah kami selesaikan dan memberikan
-                    dampak signifikan bagi bisnis klien.
-                </p>
-            </div>
-            <div
-                class="pj-grid"
-                id="pjGrid"
-            ></div>
-        </section>
+/* ═══ CTA ═══ */
+#cta{background:var(--surface);border-top:1px solid var(--border2);text-align:center;padding:125px 5%;position:relative;overflow:hidden}
+.cta-mesh{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 65% at 20% 35%,rgba(255,107,35,.1),transparent),radial-gradient(ellipse 50% 55% at 80% 65%,rgba(255,154,92,.07),transparent)}
+.cta-in{position:relative;z-index:1}
+.cta-t{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,5vw,3.8rem);font-weight:800;letter-spacing:-.05em;line-height:1.04;margin-bottom:1.15rem}
+.cta-s{color:var(--text2);font-size:.96rem;font-weight:400;margin:0 auto 2.5rem;max-width:455px;line-height:1.8}
+.cta-f{display:flex;gap:.6rem;max-width:425px;margin:0 auto}
+.cta-in-f{flex:1;background:var(--card);border:1px solid var(--border2);border-radius:9px;padding:.88rem 1.1rem;color:var(--text);font-family:'Instrument Sans',sans-serif;font-size:.88rem;outline:none;transition:border-color .25s,box-shadow .25s}
+.cta-in-f::placeholder{color:var(--text3)}
+.cta-in-f:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,107,35,.1)}
+.cta-sub-btn{background:var(--accent);color:#fff;border:none;padding:.88rem 1.5rem;border-radius:9px;font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .25s;box-shadow:0 4px 18px var(--accent-glow)}
+.cta-sub-btn:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 10px 34px var(--accent-glow)}
+.cta-div{display:flex;align-items:center;gap:1rem;justify-content:center;margin:2rem auto;max-width:280px}
+.cta-div-line{flex:1;height:1px;background:var(--border2)}
+.cta-div-txt{font-family:'Syne',sans-serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
+.cta-note{font-size:.76rem;color:var(--text3)}
+.cta-note a{color:var(--accent2);text-decoration:none}
+.cta-note a:hover{text-decoration:underline}
 
-        <!-- POPUP -->
-        <div
-            class="popup-ov"
-            id="popupOv"
-            onclick="closePop(event)"
-        >
-            <div
-                class="popup-box"
-                id="popupBox"
-            >
-                <div
-                    class="popup-hd"
-                    id="popupHd"
-                >
-                    <button
-                        class="popup-x"
-                        onclick="closePop()"
-                    >
-                        ✕
-                    </button>
-                </div>
-                <div
-                    class="popup-bd"
-                    id="popupBd"
-                ></div>
-            </div>
-        </div>
+/* ═══ FOOTER ═══ */
+footer{background:var(--bg);border-top:1px solid var(--border2);padding:2.2rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.fl{font-family:'Syne',sans-serif;font-size:1.08rem;font-weight:800;color:var(--text);text-decoration:none;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}
+.fl-mark{width:24px;height:24px;background:var(--accent);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fl-mark svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.2}
+.fl-think{color:var(--text)}
+.fl-edge{color:var(--accent)}
+.fc{font-size:.75rem;color:var(--text3)}
+.fls{display:flex;gap:1.4rem}
+.fls a{font-size:.75rem;color:var(--text2);text-decoration:none;transition:color .2s}
+.fls a:hover{color:var(--accent2)}
 
-        <!-- PROCESS -->
-        <section
-            id="process"
-            class="sec"
-        >
-            <div
-                class="rev"
-                style="text-align: center; max-width: 560px; margin: 0 auto"
-            >
-                <span
-                    class="sec-label"
-                    data-i="prc.label"
-                    >Proses Kerja</span
-                >
-                <h2
-                    class="sec-title"
-                    data-i="prc.title"
-                >
-                    Dari Ide ke Produk Nyata
-                </h2>
-                <p
-                    class="sec-sub"
-                    style="margin: 0 auto"
-                    data-i="prc.sub"
-                >
-                    Metodologi terstruktur dan transparan — Anda selalu tahu
-                    progres ada di tahap mana.
-                </p>
-            </div>
-            <div class="proc-steps rev">
-                <div class="proc-step">
-                    <div class="proc-n">01</div>
-                    <div
-                        class="proc-t"
-                        data-i="pc1.t"
-                    >
-                        Discovery & Audit
-                    </div>
-                    <p
-                        class="proc-d"
-                        data-i="pc1.d"
-                    >
-                        Kami pelajari proses bisnis, pain point, dan tujuan
-                        Anda. Output: brief teknis dan rekomendasi solusi.
-                    </p>
-                </div>
-                <div class="proc-step">
-                    <div class="proc-n">02</div>
-                    <div
-                        class="proc-t"
-                        data-i="pc2.t"
-                    >
-                        Desain & Arsitektur
-                    </div>
-                    <p
-                        class="proc-d"
-                        data-i="pc2.d"
-                    >
-                        Wireframe, arsitektur sistem, dan prototype interaktif
-                        sebelum satu baris kode ditulis.
-                    </p>
-                </div>
-                <div class="proc-step">
-                    <div class="proc-n">03</div>
-                    <div
-                        class="proc-t"
-                        data-i="pc3.t"
-                    >
-                        Development Sprint
-                    </div>
-                    <p
-                        class="proc-d"
-                        data-i="pc3.d"
-                    >
-                        Agile sprint 2 minggu dengan demo rutin. Anda bisa lihat
-                        progres dan beri feedback langsung.
-                    </p>
-                </div>
-                <div class="proc-step">
-                    <div class="proc-n">04</div>
-                    <div
-                        class="proc-t"
-                        data-i="pc4.t"
-                    >
-                        Deploy & Support
-                    </div>
-                    <p
-                        class="proc-d"
-                        data-i="pc4.d"
-                    >
-                        Go-live mulus, training tim Anda, dan dukungan teknis
-                        ongoing pasca-peluncuran.
-                    </p>
-                </div>
-            </div>
-        </section>
+/* ═══ REVEAL ═══ */
+.rev{opacity:0;transform:translateY(32px);transition:opacity .72s ease,transform .72s ease}
+.rev.on{opacity:1;transform:translateY(0)}
 
-        <!-- WHY -->
-        <section
-            id="why"
-            class="sec"
-        >
-            <div class="why-g">
-                <div class="rev">
-                    <span
-                        class="sec-label"
-                        data-i="why.label"
-                        >Mengapa ThinkEdge</span
-                    >
-                    <h2
-                        class="sec-title"
-                        data-i="why.title"
-                    >
-                        Kami Bukan Vendor.<br />Kami Mitra Teknologi Anda.
-                    </h2>
-                    <div class="why-pts">
-                        <div class="why-pt">
-                            <div class="why-ico">🎯</div>
-                            <div>
-                                <div
-                                    class="why-pt-t"
-                                    data-i="w1.t"
-                                >
-                                    Solusi, Bukan Template
-                                </div>
-                                <p
-                                    class="why-pt-d"
-                                    data-i="w1.d"
-                                >
-                                    Setiap sistem kami rancang dari nol
-                                    berdasarkan kebutuhan spesifik bisnis Anda.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="why-pt">
-                            <div class="why-ico">👥</div>
-                            <div>
-                                <div
-                                    class="why-pt-t"
-                                    data-i="w2.t"
-                                >
-                                    Tim Lintas Disiplin
-                                </div>
-                                <p
-                                    class="why-pt-d"
-                                    data-i="w2.d"
-                                >
-                                    Engineer, data scientist, dan business
-                                    analyst dalam satu tim terpadu yang saling
-                                    melengkapi.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="why-pt">
-                            <div class="why-ico">🔍</div>
-                            <div>
-                                <div
-                                    class="why-pt-t"
-                                    data-i="w3.t"
-                                >
-                                    Transparansi Penuh
-                                </div>
-                                <p
-                                    class="why-pt-d"
-                                    data-i="w3.d"
-                                >
-                                    Progress, biaya, dan timeline selalu terbuka
-                                    dan terdokumentasi. Tidak ada biaya kejutan.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="why-pt">
-                            <div class="why-ico">♾️</div>
-                            <div>
-                                <div
-                                    class="why-pt-t"
-                                    data-i="w4.t"
-                                >
-                                    Support Jangka Panjang
-                                </div>
-                                <p
-                                    class="why-pt-d"
-                                    data-i="w4.d"
-                                >
-                                    Kami ada untuk iterasi, scale-up, dan
-                                    evolusi sistem setelah go-live.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="mc rev">
-                    <div class="mc-item">
-                        <div class="mc-e">⚡</div>
-                        <div>
-                            <div
-                                class="mc-v"
-                                data-i="m1.v"
-                            >
-                                3× Lebih Cepat
-                            </div>
-                            <div
-                                class="mc-t"
-                                data-i="m1.t"
-                            >
-                                Rata-rata delivery vs vendor konvensional
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mc-item">
-                        <div class="mc-e">📉</div>
-                        <div>
-                            <div
-                                class="mc-v"
-                                data-i="m2.v"
-                            >
-                                40% Efisiensi
-                            </div>
-                            <div
-                                class="mc-t"
-                                data-i="m2.t"
-                            >
-                                Penghematan biaya operasional pasca implementasi
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mc-item">
-                        <div class="mc-e">🏆</div>
-                        <div>
-                            <div
-                                class="mc-v"
-                                data-i="m3.v"
-                            >
-                                50+ Enterprise
-                            </div>
-                            <div
-                                class="mc-t"
-                                data-i="m3.t"
-                            >
-                                Klien dari fintech, manufaktur, ritel &
-                                kesehatan
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mc-item">
-                        <div class="mc-e">🔒</div>
-                        <div>
-                            <div
-                                class="mc-v"
-                                data-i="m4.v"
-                            >
-                                ISO-Ready
-                            </div>
-                            <div
-                                class="mc-t"
-                                data-i="m4.t"
-                            >
-                                Keamanan dan tata kelola sesuai standar industri
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
 
-        <!-- CTA -->
-        <section id="cta">
-            <div
-                class="orb orb-1"
-                style="opacity: 0.4; top: -280px; left: 5%"
-            ></div>
-            <div
-                class="orb orb-2"
-                style="opacity: 0.4; bottom: -280px; right: 5%"
-            ></div>
-            <div class="cta-in rev">
-                <span
-                    class="sec-label"
-                    data-i="cta.label"
-                    >Mulai Sekarang</span
-                >
-                <h2
-                    class="cta-t"
-                    data-i="cta.title"
-                >
-                    Siap Membawa Bisnis Anda<br />ke Level Berikutnya?
-                </h2>
-                <p
-                    class="cta-s"
-                    data-i="cta.sub"
-                >
-                    Konsultasi pertama gratis. Kami analisis kebutuhan Anda dan
-                    berikan rekomendasi tanpa komitmen apapun.
-                </p>
-                <div class="cta-f">
-                    <input
-                        type="email"
-                        class="cta-in-f"
-                        id="ctaEmail"
-                        placeholder="Email bisnis Anda"
-                        data-i="cta.ph"
-                    />
-                    <button
-                        class="cta-sub-btn"
-                        id="ctaBtn"
-                        onclick="doSubmit()"
-                    >
-                        <span data-i="cta.btn">Hubungi →</span>
-                    </button>
-                </div>
-                <p
-                    class="cta-note"
-                    data-i="cta.note"
-                >
-                    Atau WhatsApp kami di
-                    <a href="tel:+628120000000">+62 812-0000-0000</a>
-                </p>
-            </div>
-        </section>
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1024px){.pj-grid{grid-template-columns:repeat(2,1fr)}.proc-steps{grid-template-columns:repeat(2,1fr)}.why-g{grid-template-columns:1fr;gap:3rem}}
+@media(max-width:768px){
+  .sv-grid{grid-template-columns:1fr}.nav-links{display:none}.burger{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;background:var(--nav-bg);padding:5.5rem 5% 2.5rem;border-bottom:1px solid var(--border2);gap:.25rem;z-index:250;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+  .nav-links.open a{padding:.75rem 1rem;font-size:.97rem}
+  .popup-ig{grid-template-columns:1fr}
+}
+@media(max-width:580px){.pj-grid{grid-template-columns:1fr}.proc-steps{grid-template-columns:1fr}.cta-f{flex-direction:column}footer{flex-direction:column;text-align:center}.fls{justify-content:center}}
+</style>
+</head>
+<body>
 
-        <!-- FOOTER -->
-        <footer>
-            <a
-                href="#"
-                class="fl"
-                >Think<em>Edge</em></a
-            >
-            <p
-                class="fc"
-                data-i="ft.copy"
-            >
-                © 2025 ThinkEdge. All rights reserved.
-            </p>
-            <div class="fls">
-                <a
-                    href="#"
-                    data-i="ft.p"
-                    >Privasi</a
-                >
-                <a
-                    href="#"
-                    data-i="ft.t"
-                    >Ketentuan</a
-                >
-                <a
-                    href="#cta"
-                    data-i="ft.c"
-                    >Kontak</a
-                >
-            </div>
-        </footer>
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curRing"></div>
 
-        <script>
-            /* ───── i18n ───── */
-            const T = {
-                id: {
-                    "nav.svc": "Layanan",
-                    "nav.prj": "Proyek",
-                    "nav.prc": "Proses",
-                    "nav.why": "Mengapa Kami",
-                    "nav.cta": "Konsultasi Gratis",
-                    "hero.badge": "IT Consulting · AI · Pengembangan Sistem",
-                    "hero.t1": "Bisnis Anda Butuh",
-                    "hero.t2": "Teknologi yang Berpikir.",
-                    "hero.t3": "Kami Wujudkan.",
-                    "hero.sub":
-                        "ThinkEdge menghadirkan solusi IT end-to-end — dari sistem bisnis, pengembangan aplikasi, hingga AI & Machine Learning — dirancang khusus untuk akselerasi pertumbuhan perusahaan Anda.",
-                    "hero.cta1": "Mulai Konsultasi",
-                    "hero.cta2": "Lihat Proyek Kami",
-                    "hero.s1": "Proyek Selesai",
-                    "hero.s2": "Kepuasan Klien",
-                    "hero.s3": "Tahun Pengalaman",
-                    "hero.s4": "Enterprise Klien",
-                    "mq.label": "Stack & Teknologi yang Kami Kuasai",
-                    "svc.label": "Layanan",
-                    "svc.title": "Satu Partner.\nSemua Kebutuhan IT.",
-                    "svc.sub":
-                        "Dari konsultasi strategis hingga deployment — kami tangani end-to-end dengan metodologi proven dan tim berpengalaman.",
-                    "s1.n": "Konsultasi IT Strategis",
-                    "s1.d": "Analisis mendalam kebutuhan bisnis dan perancangan roadmap teknologi yang tepat sasaran, efisien, dan scalable.",
-                    "s2.n": "Pengembangan Sistem & Aplikasi",
-                    "s2.d": "Custom software, ERP, CRM, hingga platform SaaS. Sistem yang benar-benar sesuai alur kerja bisnis Anda.",
-                    "s3.n": "AI & Machine Learning",
-                    "s3.d": "Otomasi cerdas, prediksi bisnis, NLP, computer vision, integrasi LLM. Kami jadikan AI keunggulan kompetitif Anda.",
-                    "s4.n": "Cloud & DevOps",
-                    "s4.d": "Migrasi cloud, CI/CD pipeline, containerization, dan monitoring. Infrastruktur lebih andal dan hemat biaya.",
-                    "prj.label": "Proyek Unggulan",
-                    "prj.title": "Hasil Nyata.\nKlien Puas.",
-                    "prj.sub":
-                        "Beberapa proyek yang telah kami selesaikan dan memberikan dampak signifikan bagi bisnis klien.",
-                    "prc.label": "Proses Kerja",
-                    "prc.title": "Dari Ide ke Produk Nyata",
-                    "prc.sub":
-                        "Metodologi terstruktur dan transparan — Anda selalu tahu progres ada di tahap mana.",
-                    "pc1.t": "Discovery & Audit",
-                    "pc1.d":
-                        "Kami pelajari proses bisnis, pain point, dan tujuan Anda. Output: brief teknis dan rekomendasi solusi.",
-                    "pc2.t": "Desain & Arsitektur",
-                    "pc2.d":
-                        "Wireframe, arsitektur sistem, dan prototype interaktif sebelum satu baris kode ditulis.",
-                    "pc3.t": "Development Sprint",
-                    "pc3.d":
-                        "Agile sprint 2 minggu dengan demo rutin. Anda bisa lihat progres dan beri feedback langsung.",
-                    "pc4.t": "Deploy & Support",
-                    "pc4.d":
-                        "Go-live mulus, training tim Anda, dan dukungan teknis ongoing pasca-peluncuran.",
-                    "why.label": "Mengapa ThinkEdge",
-                    "why.title":
-                        "Kami Bukan Vendor.\nKami Mitra Teknologi Anda.",
-                    "w1.t": "Solusi, Bukan Template",
-                    "w1.d": "Setiap sistem kami rancang dari nol berdasarkan kebutuhan spesifik bisnis Anda.",
-                    "w2.t": "Tim Lintas Disiplin",
-                    "w2.d": "Engineer, data scientist, dan business analyst dalam satu tim terpadu yang saling melengkapi.",
-                    "w3.t": "Transparansi Penuh",
-                    "w3.d": "Progress, biaya, dan timeline selalu terbuka dan terdokumentasi. Tidak ada biaya kejutan.",
-                    "w4.t": "Support Jangka Panjang",
-                    "w4.d": "Kami ada untuk iterasi, scale-up, dan evolusi sistem setelah go-live.",
-                    "m1.v": "3× Lebih Cepat",
-                    "m1.t": "Rata-rata delivery vs vendor konvensional",
-                    "m2.v": "40% Efisiensi",
-                    "m2.t": "Penghematan biaya operasional pasca implementasi",
-                    "m3.v": "50+ Enterprise",
-                    "m3.t": "Klien dari fintech, manufaktur, ritel & kesehatan",
-                    "m4.v": "ISO-Ready",
-                    "m4.t": "Keamanan dan tata kelola sesuai standar industri",
-                    "cta.label": "Mulai Sekarang",
-                    "cta.title":
-                        "Siap Membawa Bisnis Anda\nke Level Berikutnya?",
-                    "cta.sub":
-                        "Konsultasi pertama gratis. Kami analisis kebutuhan Anda dan berikan rekomendasi tanpa komitmen apapun.",
-                    "cta.ph": "Email bisnis Anda",
-                    "cta.btn": "Hubungi →",
-                    "cta.note": "Atau WhatsApp kami di",
-                    "ft.copy": "© 2025 ThinkEdge. All rights reserved.",
-                    "ft.p": "Privasi",
-                    "ft.t": "Ketentuan",
-                    "ft.c": "Kontak",
-                },
-                en: {
-                    "nav.svc": "Services",
-                    "nav.prj": "Projects",
-                    "nav.prc": "Process",
-                    "nav.why": "Why Us",
-                    "nav.cta": "Free Consultation",
-                    "hero.badge": "IT Consulting · AI · System Development",
-                    "hero.t1": "Your Business Needs",
-                    "hero.t2": "Technology that Thinks.",
-                    "hero.t3": "We Make It Real.",
-                    "hero.sub":
-                        "ThinkEdge delivers end-to-end IT solutions — from business systems, application development, to AI & Machine Learning — custom-built to accelerate your company's growth.",
-                    "hero.cta1": "Start Consulting",
-                    "hero.cta2": "View Our Projects",
-                    "hero.s1": "Projects Done",
-                    "hero.s2": "Client Satisfaction",
-                    "hero.s3": "Years of Experience",
-                    "hero.s4": "Enterprise Clients",
-                    "mq.label": "Technologies & Stack We Master",
-                    "svc.label": "Services",
-                    "svc.title": "One Partner.\nAll Your IT Needs.",
-                    "svc.sub":
-                        "From strategic consulting to deployment — we handle it end-to-end with proven methodology and experienced teams.",
-                    "s1.n": "Strategic IT Consulting",
-                    "s1.d": "In-depth business analysis and technology roadmap design — targeted, efficient, and scalable for long-term growth.",
-                    "s2.n": "System & App Development",
-                    "s2.d": "Custom software, ERP, CRM, to SaaS platforms. Systems truly built for your business workflow — not templates.",
-                    "s3.n": "AI & Machine Learning",
-                    "s3.d": "Intelligent automation, business prediction, NLP, computer vision, LLM integration. We turn AI into your competitive edge.",
-                    "s4.n": "Cloud & DevOps",
-                    "s4.d": "Cloud migration, CI/CD pipelines, containerization, and monitoring. More reliable and cost-efficient infrastructure.",
-                    "prj.label": "Featured Projects",
-                    "prj.title": "Real Results.\nHappy Clients.",
-                    "prj.sub":
-                        "Selected projects we've delivered that created significant impact for our clients' businesses.",
-                    "prc.label": "Work Process",
-                    "prc.title": "From Idea to Real Product",
-                    "prc.sub":
-                        "Structured and transparent methodology — you always know where the project stands.",
-                    "pc1.t": "Discovery & Audit",
-                    "pc1.d":
-                        "We study your business processes, pain points, and goals. Output: technical brief and solution recommendations.",
-                    "pc2.t": "Design & Architecture",
-                    "pc2.d":
-                        "Wireframes, system architecture, and interactive prototypes before a single line of code is written.",
-                    "pc3.t": "Development Sprint",
-                    "pc3.d":
-                        "2-week agile sprints with regular demos. You can see progress and give feedback directly.",
-                    "pc4.t": "Deploy & Support",
-                    "pc4.d":
-                        "Smooth go-live, team training, and ongoing technical support after launch.",
-                    "why.label": "Why ThinkEdge",
-                    "why.title":
-                        "We're Not a Vendor.\nWe're Your Tech Partner.",
-                    "w1.t": "Solutions, Not Templates",
-                    "w1.d": "Every system we build from scratch based on your specific business needs.",
-                    "w2.t": "Cross-Disciplinary Team",
-                    "w2.d": "Engineers, data scientists, and business analysts in one integrated team.",
-                    "w3.t": "Full Transparency",
-                    "w3.d": "Progress, costs, and timelines are always open and documented. No surprise fees.",
-                    "w4.t": "Long-Term Support",
-                    "w4.d": "We're here for iterations, scale-up, and system evolution well after go-live.",
-                    "m1.v": "3× Faster",
-                    "m1.t": "Average delivery vs conventional vendors",
-                    "m2.v": "40% Efficiency",
-                    "m2.t": "Operational cost savings post-implementation",
-                    "m3.v": "50+ Enterprise",
-                    "m3.t": "Clients from fintech, manufacturing, retail & healthcare",
-                    "m4.v": "ISO-Ready",
-                    "m4.t": "Security and governance per industry standards",
-                    "cta.label": "Get Started",
-                    "cta.title":
-                        "Ready to Take Your Business\nto the Next Level?",
-                    "cta.sub":
-                        "First consultation is free. We analyze your needs and provide recommendations with no commitment.",
-                    "cta.ph": "Your business email",
-                    "cta.btn": "Contact Us →",
-                    "cta.note": "Or WhatsApp us directly at",
-                    "ft.copy": "© 2025 ThinkEdge. All rights reserved.",
-                    "ft.p": "Privacy",
-                    "ft.t": "Terms",
-                    "ft.c": "Contact",
-                },
-            };
-
-            /* ───── PROJECTS DATA ───── */
-            const PJ = [
-                {
-                    e: "🏭",
-                    bg: "linear-gradient(135deg,#1a0e05 0%,#2e1c00 100%)",
-                    cat: { id: "Manufaktur · ERP", en: "Manufacturing · ERP" },
-                    title: {
-                        id: "SinarMas ERP Integration",
-                        en: "SinarMas ERP Integration",
-                    },
-                    short: {
-                        id: "Integrasi ERP lintas 12 pabrik untuk efisiensi produksi nasional.",
-                        en: "Cross-factory ERP integration across 12 plants for national production efficiency.",
-                    },
-                    desc: {
-                        id: "Merancang dan mengimplementasikan sistem ERP terpadu yang menghubungkan 12 pabrik di seluruh Indonesia. Mencakup manajemen inventaris real-time, rantai pasokan, dan laporan keuangan terintegrasi.",
-                        en: "Designed and implemented a unified ERP system connecting 12 factories across Indonesia. Covers real-time inventory management, supply chain, and integrated financial reporting.",
-                    },
-                    client: {
-                        id: "Perusahaan Manufaktur",
-                        en: "Manufacturing Company",
-                    },
-                    dur: { id: "8 Bulan", en: "8 Months" },
-                    year: "2023",
-                    stack: [
-                        "Laravel",
-                        "Vue.js",
-                        "PostgreSQL",
-                        "Docker",
-                        "Redis",
-                    ],
-                    res: {
-                        id: [
-                            "Waktu pelaporan berkurang dari 3 hari → 2 jam",
-                            "Efisiensi biaya operasional 35% per tahun",
-                            "Visibilitas inventaris real-time di 12 lokasi",
-                            "ROI positif dalam 6 bulan pertama",
-                        ],
-                        en: [
-                            "Reporting time reduced from 3 days → 2 hours",
-                            "35% annual operational cost efficiency",
-                            "Real-time inventory visibility across 12 locations",
-                            "Positive ROI within first 6 months",
-                        ],
-                    },
-                },
-                {
-                    e: "🤖",
-                    bg: "linear-gradient(135deg,#0a0716 0%,#1a0e30 100%)",
-                    cat: { id: "Fintech · AI/ML", en: "Fintech · AI/ML" },
-                    title: {
-                        id: "SmartCredit AI Engine",
-                        en: "SmartCredit AI Engine",
-                    },
-                    short: {
-                        id: "Model AI credit scoring real-time berbasis perilaku nasabah.",
-                        en: "Real-time AI credit scoring model based on customer behavior.",
-                    },
-                    desc: {
-                        id: "Membangun model machine learning untuk credit scoring berbasis data alternatif — riwayat transaksi, pola perilaku, dan data psikografis. Model berjalan real-time dengan latensi < 200ms untuk keputusan kredit instan.",
-                        en: "Built an ML model for credit scoring based on alternative data — transaction history, behavioral patterns, and psychographic data. Model runs real-time with <200ms latency for instant credit decisions.",
-                    },
-                    client: { id: "Perusahaan Fintech", en: "Fintech Company" },
-                    dur: { id: "6 Bulan", en: "6 Months" },
-                    year: "2024",
-                    stack: [
-                        "Python",
-                        "PyTorch",
-                        "FastAPI",
-                        "AWS SageMaker",
-                        "PostgreSQL",
-                    ],
-                    res: {
-                        id: [
-                            "Akurasi prediksi default 94.3%",
-                            "Proses approval: 2 hari → 30 detik",
-                            "Penurunan NPL 28% dalam 6 bulan",
-                            "50.000+ aplikasi kredit/bulan",
-                        ],
-                        en: [
-                            "94.3% default prediction accuracy",
-                            "Approval process: 2 days → 30 seconds",
-                            "28% NPL reduction in 6 months",
-                            "50,000+ credit applications/month",
-                        ],
-                    },
-                },
-                {
-                    e: "🏥",
-                    bg: "linear-gradient(135deg,#031a0a 0%,#052d14 100%)",
-                    cat: {
-                        id: "Kesehatan · Platform",
-                        en: "Healthcare · Platform",
-                    },
-                    title: {
-                        id: "MedConnect Telemedicine",
-                        en: "MedConnect Telemedicine",
-                    },
-                    short: {
-                        id: "Platform telemedicine end-to-end dengan AI triage dan rekam medis digital.",
-                        en: "End-to-end telemedicine platform with AI triage and digital medical records.",
-                    },
-                    desc: {
-                        id: "Platform telemedicine lengkap dengan video consultation, AI-powered symptom checker, rekam medis digital terintegrasi BPJS, dan sistem antrian cerdas. Tersedia di Web, Android, dan iOS.",
-                        en: "Complete telemedicine platform with video consultation, AI-powered symptom checker, BPJS-integrated digital medical records, and smart queuing. Available on Web, Android, and iOS.",
-                    },
-                    client: {
-                        id: "Jaringan Rumah Sakit",
-                        en: "Hospital Network",
-                    },
-                    dur: { id: "10 Bulan", en: "10 Months" },
-                    year: "2023",
-                    stack: [
-                        "React Native",
-                        "Node.js",
-                        "WebRTC",
-                        "TensorFlow",
-                        "GCP",
-                        "MongoDB",
-                    ],
-                    res: {
-                        id: [
-                            "200.000+ konsultasi tahun pertama",
-                            "Rating dokter rata-rata 4.8/5.0",
-                            "Waktu tunggu berkurang 70%",
-                            "Terintegrasi di 45 klinik & rumah sakit",
-                        ],
-                        en: [
-                            "200,000+ consultations in year one",
-                            "Average doctor rating 4.8/5.0",
-                            "Waiting time reduced 70%",
-                            "Integrated across 45 clinics & hospitals",
-                        ],
-                    },
-                },
-                {
-                    e: "🛒",
-                    bg: "linear-gradient(135deg,#1a0a00 0%,#2d1500 100%)",
-                    cat: {
-                        id: "Retail · Omnichannel",
-                        en: "Retail · Omnichannel",
-                    },
-                    title: {
-                        id: "RetailMax Omnichannel",
-                        en: "RetailMax Omnichannel",
-                    },
-                    short: {
-                        id: "Platform omnichannel yang menyatukan 200+ toko fisik dengan e-commerce.",
-                        en: "Omnichannel platform unifying 200+ physical stores with e-commerce.",
-                    },
-                    desc: {
-                        id: "Sistem omnichannel yang menyatukan 200+ toko fisik dengan platform e-commerce. Fitur: unified inventory, AI recommendation engine, loyalty program terintegrasi, dan dashboard analitik real-time.",
-                        en: "Omnichannel system unifying 200+ physical stores with e-commerce. Features: unified inventory, AI recommendation engine, integrated loyalty program, and real-time analytics dashboard.",
-                    },
-                    client: {
-                        id: "Jaringan Retail Nasional",
-                        en: "National Retail Chain",
-                    },
-                    dur: { id: "12 Bulan", en: "12 Months" },
-                    year: "2022",
-                    stack: [
-                        "React.js",
-                        "Laravel",
-                        "MySQL",
-                        "Elasticsearch",
-                        "Redis",
-                        "Kubernetes",
-                    ],
-                    res: {
-                        id: [
-                            "Revenue online naik 340% dalam 1 tahun",
-                            "Stok out-of-stock berkurang 65%",
-                            "Loyalty member: 50K → 800K",
-                            "Integrasi 200+ toko & 5 marketplace",
-                        ],
-                        en: [
-                            "Online revenue up 340% in 1 year",
-                            "Out-of-stock incidents down 65%",
-                            "Loyalty members: 50K → 800K",
-                            "Integrated with 200+ stores & 5 marketplaces",
-                        ],
-                    },
-                },
-                {
-                    e: "📊",
-                    bg: "linear-gradient(135deg,#0c0c04 0%,#1c1c00 100%)",
-                    cat: {
-                        id: "Corporate · BI & Analytics",
-                        en: "Corporate · BI & Analytics",
-                    },
-                    title: {
-                        id: "DataVault Intelligence",
-                        en: "DataVault Intelligence",
-                    },
-                    short: {
-                        id: "Platform BI terpadu dengan dashboard eksekutif dan natural language query.",
-                        en: "Unified BI platform with executive dashboard and natural language query.",
-                    },
-                    desc: {
-                        id: "Platform BI yang mengkonsolidasi data dari 15 sistem berbeda. Fitur: executive dashboard real-time, prediksi berbasis ML, automated reporting, dan natural language query untuk non-technical users.",
-                        en: "BI platform consolidating data from 15 different systems. Features: real-time executive dashboard, ML-based predictions, automated reporting, and natural language query for non-technical users.",
-                    },
-                    client: {
-                        id: "Konglomerat Bisnis",
-                        en: "Business Conglomerate",
-                    },
-                    dur: { id: "7 Bulan", en: "7 Months" },
-                    year: "2024",
-                    stack: [
-                        "Python",
-                        "Apache Airflow",
-                        "Redshift",
-                        "Power BI",
-                        "LangChain",
-                        "FastAPI",
-                    ],
-                    res: {
-                        id: [
-                            "Data dari 15 sistem dalam 1 platform",
-                            "Laporan eksekutif otomatis tiap pagi",
-                            "Query bahasa natural untuk non-teknis",
-                            "Hemat 40 jam/minggu kerja manual",
-                        ],
-                        en: [
-                            "Data from 15 systems in 1 platform",
-                            "Automated executive reports every morning",
-                            "Natural language queries for non-technical teams",
-                            "Saving 40 hours/week of manual work",
-                        ],
-                    },
-                },
-                {
-                    e: "🚚",
-                    bg: "linear-gradient(135deg,#05101a 0%,#0a1f2d 100%)",
-                    cat: { id: "Logistik · IoT", en: "Logistics · IoT" },
-                    title: {
-                        id: "FleetIQ Smart Logistics",
-                        en: "FleetIQ Smart Logistics",
-                    },
-                    short: {
-                        id: "Manajemen armada berbasis IoT dan AI untuk optimasi rute pengiriman.",
-                        en: "IoT and AI-based fleet management for delivery route optimization.",
-                    },
-                    desc: {
-                        id: "Platform manajemen armada cerdas mengintegrasikan 1.000+ kendaraan dengan sensor IoT. Fitur: tracking GPS real-time, AI route optimization, predictive maintenance, dan driver behavior analytics.",
-                        en: "Smart fleet management platform integrating 1,000+ vehicles with IoT sensors. Features: real-time GPS tracking, AI route optimization, predictive maintenance, and driver behavior analytics.",
-                    },
-                    client: {
-                        id: "Perusahaan Logistik",
-                        en: "Logistics Company",
-                    },
-                    dur: { id: "9 Bulan", en: "9 Months" },
-                    year: "2023",
-                    stack: [
-                        "Python",
-                        "MQTT",
-                        "TimescaleDB",
-                        "React.js",
-                        "TensorFlow",
-                        "AWS IoT",
-                    ],
-                    res: {
-                        id: [
-                            "Efisiensi bahan bakar naik 23%",
-                            "On-time delivery: 72% → 94%",
-                            "Biaya maintenance turun 31%",
-                            "1.000+ kendaraan terpantau real-time",
-                        ],
-                        en: [
-                            "Fuel efficiency up 23%",
-                            "On-time delivery: 72% → 94%",
-                            "Maintenance costs down 31%",
-                            "1,000+ vehicles monitored real-time",
-                        ],
-                    },
-                },
-            ];
-
-            /* ───── STATE ───── */
-            let lang = "id",
-                theme = "dark";
-
-            /* ───── THEME ───── */
-            function toggleTheme() {
-                theme = theme === "dark" ? "light" : "dark";
-                document.documentElement.setAttribute("data-theme", theme);
-                document.getElementById("themeBtn").textContent =
-                    theme === "dark" ? "☀️" : "🌙";
-            }
-
-            /* ───── LANG ───── */
-            function toggleLang() {
-                lang = lang === "id" ? "en" : "id";
-                document.documentElement.setAttribute("data-lang", lang);
-                document.getElementById("langBtn").textContent =
-                    lang === "id" ? "EN" : "ID";
-                applyLang();
-                renderProjects();
-            }
-            function applyLang() {
-                const d = T[lang];
-                document.querySelectorAll("[data-i]").forEach((el) => {
-                    const v = d[el.dataset.i];
-                    if (v) el.textContent = v;
-                });
-                const inp = document.getElementById("ctaEmail");
-                if (inp) inp.placeholder = d["cta.ph"] || "Email bisnis Anda";
-            }
-
-            /* ───── PROJECTS RENDER ───── */
-            function renderProjects() {
-                const g = document.getElementById("pjGrid");
-                const viewTxt =
-                    lang === "id" ? "👁 Lihat Detail" : "👁 View Detail";
-                g.innerHTML = PJ.map(
-                    (p, i) => `
-    <div class="pj-card rev" style="transition-delay:${i * 0.07}s" onclick="openPop(${i})">
-      <div class="pj-thumb" style="background:${p.bg}">
-        <span class="pj-thumb-ico">${p.e}</span>
-        <div class="pj-overlay">${viewTxt}</div>
-      </div>
-      <div class="pj-body">
-        <div class="pj-cat">${p.cat[lang]}</div>
-        <div class="pj-title">${p.title[lang]}</div>
-        <p class="pj-short">${p.short[lang]}</p>
-        <div class="pj-meta">
-          <span>${p.year} · ${p.dur[lang]}</span>
-          <div class="pj-arr">→</div>
-        </div>
-      </div>
-    </div>`,
-                ).join("");
-                g.querySelectorAll(".rev").forEach((el) => rvObs.observe(el));
-            }
-
-            /* ───── POPUP ───── */
-            let popupEmoji = null;
-            function openPop(i) {
-                const p = PJ[i],
-                    L = lang;
-                const hd = document.getElementById("popupHd");
-                hd.style.background = p.bg;
-                if (!popupEmoji) {
-                    popupEmoji = document.createElement("span");
-                    popupEmoji.style.cssText =
-                        "font-size:4rem;position:relative;z-index:1";
-                    hd.appendChild(popupEmoji);
-                }
-                popupEmoji.textContent = p.e;
-                const resTitle =
-                    L === "id" ? "📈 Hasil & Dampak" : "📈 Results & Impact";
-                const clientL = L === "id" ? "Klien" : "Client";
-                const durL = L === "id" ? "Durasi" : "Duration";
-                const yearL = L === "id" ? "Tahun" : "Year";
-                document.getElementById("popupBd").innerHTML = `
-    <div class="popup-cat">${p.cat[L]}</div>
-    <div class="popup-title">${p.title[L]}</div>
-    <p class="popup-desc">${p.desc[L]}</p>
-    <div class="popup-ig">
-      <div class="popup-ii"><div class="popup-il">${clientL}</div><div class="popup-iv">${p.client[L]}</div></div>
-      <div class="popup-ii"><div class="popup-il">${durL}</div><div class="popup-iv">${p.dur[L]}</div></div>
-      <div class="popup-ii"><div class="popup-il">${yearL}</div><div class="popup-iv">${p.year}</div></div>
-      <div class="popup-ii"><div class="popup-il">Tech Stack</div><div class="popup-stack">${p.stack.map((s) => `<span class="sb">${s}</span>`).join("")}</div></div>
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <div class="logo-mark">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8"/><path d="M7 3l4 4-4 4"/></svg>
     </div>
-    <div class="popup-res">
-      <div class="popup-res-t">${resTitle}</div>
-      ${p.res[L].map((r) => `<div class="res-item"><span class="res-d"></span>${r}</div>`).join("")}
-    </div>`;
-                document.getElementById("popupOv").classList.add("on");
-                document.body.style.overflow = "hidden";
-            }
-            function closePop(e) {
-                if (
-                    e &&
-                    e.target !== document.getElementById("popupOv") &&
-                    !e.target.classList.contains("popup-x")
-                )
-                    return;
-                document.getElementById("popupOv").classList.remove("on");
-                document.body.style.overflow = "";
-            }
-            document.addEventListener("keydown", (e) => {
-                if (e.key === "Escape") {
-                    document.getElementById("popupOv").classList.remove("on");
-                    document.body.style.overflow = "";
-                }
-            });
+    <span><span class="logo-think">Think</span><span class="logo-edge">Edge</span></span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services" data-i="nav.svc">Layanan</a></li>
+    <li><a href="#projects" data-i="nav.prj">Proyek</a></li>
+    <li><a href="#process" data-i="nav.prc">Proses</a></li>
+    <li><a href="#why" data-i="nav.why">Mengapa Kami</a></li>
+    <li><a href="#cta" class="nav-cta" data-i="nav.cta">Konsultasi Gratis</a></li>
+  </ul>
+  <div class="nav-controls">
+    <button class="ctrl" id="langBtn" onclick="toggleLang()">EN</button>
+    <button class="ctrl" id="themeBtn" onclick="toggleTheme()">
+      <svg id="themeIco" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+    <button class="burger" id="burger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
 
-            /* ───── NAV ───── */
-            window.addEventListener("scroll", () =>
-                document
-                    .getElementById("nav")
-                    .classList.toggle("scrolled", scrollY > 50),
-            );
-            function toggleNav() {
-                document.getElementById("navLinks").classList.toggle("open");
-                document.getElementById("burger").classList.toggle("open");
-            }
-            document
-                .getElementById("navLinks")
-                .querySelectorAll("a")
-                .forEach((a) => {
-                    a.addEventListener("click", () => {
-                        document
-                            .getElementById("navLinks")
-                            .classList.remove("open");
-                        document
-                            .getElementById("burger")
-                            .classList.remove("open");
-                    });
-                });
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-mesh"></div>
+  <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
+  <div class="hero-eyebrow"><span class="pulse-dot"></span><span data-i="hero.badge">IT Consulting · AI · System Development</span></div>
+  <h1 class="hero-h">
+    <span data-i="hero.t1">Bisnis Anda Butuh</span><br/>
+    <span class="orange-grad" data-i="hero.t2">Teknologi yang Berpikir.</span><br/>
+    <span class="serif-it line-under" data-i="hero.t3">Kami Wujudkan.</span>
+  </h1>
+  <p class="hero-sub" data-i="hero.sub">ThinkEdge menghadirkan solusi IT end-to-end — dari sistem bisnis, pengembangan aplikasi, hingga AI & Machine Learning — dirancang khusus untuk akselerasi pertumbuhan perusahaan Anda.</p>
+  <div class="hero-btns">
+    <a href="#cta" class="btn-p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-i="hero.cta1">Mulai Konsultasi</span></a>
+    <a href="#projects" class="btn-g"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span data-i="hero.cta2">Lihat Proyek Kami</span></a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n" data-counter="120" data-suffix="+">0</div><div class="stat-l" data-i="hero.s1">Proyek Selesai</div></div>
+    <div class="stat"><div class="stat-n" data-counter="98" data-suffix="%">0</div><div class="stat-l" data-i="hero.s2">Kepuasan Klien</div></div>
+    <div class="stat"><div class="stat-n" data-counter="8" data-suffix="+">0</div><div class="stat-l" data-i="hero.s3">Tahun Pengalaman</div></div>
+    <div class="stat"><div class="stat-n" data-counter="50" data-suffix="+">0</div><div class="stat-l" data-i="hero.s4">Enterprise Klien</div></div>
+  </div>
+</section>
 
-            /* ───── REVEAL ───── */
-            const rvObs = new IntersectionObserver(
-                (entries) => {
-                    entries.forEach((e) => {
-                        if (e.isIntersecting) {
-                            e.target.classList.add("on");
-                            rvObs.unobserve(e.target);
-                        }
-                    });
-                },
-                { threshold: 0.1 },
-            );
-            document
-                .querySelectorAll(".rev")
-                .forEach((el) => rvObs.observe(el));
+<!-- MARQUEE -->
+<div class="mq-section">
+  <div class="mq-label" data-i="mq.label">Stack & Teknologi yang Kami Kuasai</div>
+  <div class="mq-wrap"><div class="mq-track" id="mqTrack">
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg></div>Python</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>PyTorch</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M2 12l10-10 10 10-10 10z"/></svg></div>TensorFlow</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5C21.27 7.61 17 4.5 12 4.5z"/></svg></div>React.js</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M12 22C6.48 22 2 17.52 2 12S6.48 2 12 2s10 4.48 10 10-4.48 10-10 10zm1-17v10l8-5-8-5z"/></svg></div>Node.js</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div>Laravel</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>Docker</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg></div>Kubernetes</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>AWS</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>OpenAI API</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>LangChain</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>Flutter</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>PostgreSQL</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>FastAPI</div>
+    <!-- duplicate -->
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg></div>Python</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>PyTorch</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M2 12l10-10 10 10-10 10z"/></svg></div>TensorFlow</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5C21.27 7.61 17 4.5 12 4.5z"/></svg></div>React.js</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M12 22C6.48 22 2 17.52 2 12S6.48 2 12 2s10 4.48 10 10-4.48 10-10 10zm1-17v10l8-5-8-5z"/></svg></div>Node.js</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div>Laravel</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>Docker</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg></div>Kubernetes</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>AWS</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>OpenAI API</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>LangChain</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>Flutter</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>PostgreSQL</div>
+    <div class="tech"><div class="tech-ico"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>FastAPI</div>
+  </div></div>
+</div>
 
-            /* ───── COUNTERS ───── */
-            function countUp(el, target, suffix) {
-                let s = null;
-                const dur = 2200;
-                const step = (ts) => {
-                    if (!s) s = ts;
-                    const p = Math.min((ts - s) / dur, 1);
-                    const e = 1 - Math.pow(1 - p, 3);
-                    el.textContent = Math.floor(e * target) + suffix;
-                    if (p < 1) requestAnimationFrame(step);
-                };
-                requestAnimationFrame(step);
-            }
-            const cntObs = new IntersectionObserver(
-                (ent) => {
-                    if (ent[0].isIntersecting) {
-                        document
-                            .querySelectorAll("[data-counter]")
-                            .forEach((el) =>
-                                countUp(
-                                    el,
-                                    +el.dataset.counter,
-                                    el.dataset.suffix || "",
-                                ),
-                            );
-                        cntObs.disconnect();
-                    }
-                },
-                { threshold: 0.5 },
-            );
-            const hs = document.querySelector(".hero-stats");
-            if (hs) cntObs.observe(hs);
+<!-- SERVICES -->
+<section id="services" class="sec">
+  <div class="rev">
+    <span class="sec-label"><span class="sec-label-line"></span><span data-i="svc.label">Layanan</span></span>
+    <h2 class="sec-title" data-i="svc.title">Satu Partner.<br/>Semua Kebutuhan IT.</h2>
+    <p class="sec-sub" data-i="svc.sub">Dari konsultasi strategis hingga deployment — kami tangani end-to-end dengan metodologi proven dan tim berpengalaman.</p>
+  </div>
+  <div class="sv-grid">
+    <div class="sv-card rev" style="transition-delay:.05s">
+      <div class="sv-no">01</div>
+      <div class="sv-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+      <div class="sv-name" data-i="s1.n">Konsultasi IT Strategis</div>
+      <p class="sv-desc" data-i="s1.d">Analisis mendalam kebutuhan bisnis dan perancangan roadmap teknologi yang tepat sasaran, efisien, dan scalable untuk pertumbuhan jangka panjang.</p>
+      <div class="sv-tags"><span class="tag">IT Assessment</span><span class="tag">Roadmap</span><span class="tag">Digital Strategy</span></div>
+    </div>
+    <div class="sv-card rev" style="transition-delay:.12s">
+      <div class="sv-no">02</div>
+      <div class="sv-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg></div>
+      <div class="sv-name" data-i="s2.n">Pengembangan Sistem & Aplikasi</div>
+      <p class="sv-desc" data-i="s2.d">Custom software, ERP, CRM, hingga platform SaaS. Sistem yang benar-benar sesuai alur kerja bisnis Anda — bukan template jadi.</p>
+      <div class="sv-tags"><span class="tag">Web App</span><span class="tag">Mobile</span><span class="tag">ERP/CRM</span><span class="tag">API</span></div>
+    </div>
+    <div class="sv-card rev" style="transition-delay:.05s">
+      <div class="sv-no">03</div>
+      <div class="sv-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M8.46 8.46a5 5 0 0 0 0 7.07"/></svg></div>
+      <div class="sv-name" data-i="s3.n">AI & Machine Learning</div>
+      <p class="sv-desc" data-i="s3.d">Otomasi cerdas, prediksi bisnis, NLP, computer vision, integrasi LLM. Kami jadikan AI keunggulan kompetitif Anda.</p>
+      <div class="sv-tags"><span class="tag">LLM</span><span class="tag">Predictive AI</span><span class="tag">NLP</span><span class="tag">CV</span></div>
+    </div>
+    <div class="sv-card rev" style="transition-delay:.12s">
+      <div class="sv-no">04</div>
+      <div class="sv-icon"><svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+      <div class="sv-name" data-i="s4.n">Cloud & DevOps</div>
+      <p class="sv-desc" data-i="s4.d">Migrasi cloud, CI/CD pipeline, containerization, dan monitoring. Infrastruktur lebih andal, cepat, dan hemat biaya operasional.</p>
+      <div class="sv-tags"><span class="tag">AWS/GCP</span><span class="tag">Docker</span><span class="tag">K8s</span><span class="tag">CI/CD</span></div>
+    </div>
+  </div>
+</section>
 
-            /* ───── CURSOR ───── */
-            const cur = document.getElementById("cur");
-            const curR = document.getElementById("curRing");
-            let mx = 0,
-                my = 0,
-                rx = 0,
-                ry = 0;
-            document.addEventListener("mousemove", (e) => {
-                mx = e.clientX;
-                my = e.clientY;
-                cur.style.left = mx + "px";
-                cur.style.top = my + "px";
-            });
-            (function animR() {
-                rx += (mx - rx) * 0.11;
-                ry += (my - ry) * 0.11;
-                curR.style.left = rx + "px";
-                curR.style.top = ry + "px";
-                requestAnimationFrame(animR);
-            })();
-            document
-                .querySelectorAll("a,button,.pj-card,.sv-card,.mc-item")
-                .forEach((el) => {
-                    el.addEventListener("mouseenter", () => {
-                        cur.classList.add("expand");
-                        curR.classList.add("expand");
-                    });
-                    el.addEventListener("mouseleave", () => {
-                        cur.classList.remove("expand");
-                        curR.classList.remove("expand");
-                    });
-                });
+<!-- PROJECTS -->
+<section id="projects" class="sec">
+  <div class="rev" style="max-width:600px">
+    <span class="sec-label"><span class="sec-label-line"></span><span data-i="prj.label">Proyek Unggulan</span></span>
+    <h2 class="sec-title" data-i="prj.title">Hasil Nyata.<br/>Klien Puas.</h2>
+    <p class="sec-sub" data-i="prj.sub">Beberapa proyek yang telah kami selesaikan dan memberikan dampak signifikan bagi bisnis klien.</p>
+  </div>
+  <div class="pj-grid" id="pjGrid"></div>
+</section>
 
-            /* ───── CTA ───── */
-            function doSubmit() {
-                const inp = document.getElementById("ctaEmail");
-                const btn = document.getElementById("ctaBtn");
-                if (!inp.value.includes("@")) {
-                    inp.style.borderColor = "#ff4444";
-                    inp.style.boxShadow = "0 0 0 3px rgba(255,68,68,.15)";
-                    inp.focus();
-                    setTimeout(() => {
-                        inp.style.borderColor = "";
-                        inp.style.boxShadow = "";
-                    }, 1500);
-                    return;
-                }
-                btn.textContent = lang === "id" ? "Terkirim ✓" : "Sent ✓";
-                btn.style.background = "#2ecc71";
-                inp.value = "";
-                setTimeout(() => {
-                    btn.innerHTML = `<span data-i="cta.btn">${T[lang]["cta.btn"]}</span>`;
-                    btn.style.background = "";
-                }, 3000);
-            }
+<!-- POPUP -->
+<div class="popup-ov" id="popupOv" onclick="closePop(event)">
+  <div class="popup-box" id="popupBox">
+    <div class="popup-hd" id="popupHd">
+      <div class="popup-hd-icon" id="popupHdIcon"></div>
+      <button class="popup-x" onclick="closePop()"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="popup-bd" id="popupBd"></div>
+  </div>
+</div>
 
-            /* ───── INIT ───── */
-            renderProjects();
-            applyLang();
-        </script>
-    </body>
+<!-- PROCESS -->
+<section id="process" class="sec">
+  <div class="rev" style="text-align:center;max-width:540px;margin:0 auto">
+    <span class="sec-label" style="justify-content:center"><span class="sec-label-line"></span><span data-i="prc.label">Proses Kerja</span></span>
+    <h2 class="sec-title" data-i="prc.title">Dari Ide ke Produk Nyata</h2>
+    <p class="sec-sub" style="margin:0 auto" data-i="prc.sub">Metodologi terstruktur dan transparan — Anda selalu tahu progres ada di tahap mana.</p>
+  </div>
+  <div class="proc-steps rev">
+    <div class="proc-step"><div class="proc-num">01</div><div class="proc-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="proc-t" data-i="pc1.t">Discovery & Audit</div><p class="proc-d" data-i="pc1.d">Kami pelajari proses bisnis, pain point, dan tujuan Anda. Output: brief teknis dan rekomendasi solusi.</p></div>
+    <div class="proc-step"><div class="proc-num">02</div><div class="proc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><div class="proc-t" data-i="pc2.t">Desain & Arsitektur</div><p class="proc-d" data-i="pc2.d">Wireframe, arsitektur sistem, dan prototype interaktif sebelum satu baris kode ditulis.</p></div>
+    <div class="proc-step"><div class="proc-num">03</div><div class="proc-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><div class="proc-t" data-i="pc3.t">Development Sprint</div><p class="proc-d" data-i="pc3.d">Agile sprint 2 minggu dengan demo rutin. Anda bisa lihat progres dan beri feedback langsung.</p></div>
+    <div class="proc-step"><div class="proc-num">04</div><div class="proc-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="proc-t" data-i="pc4.t">Deploy & Support</div><p class="proc-d" data-i="pc4.d">Go-live mulus, training tim Anda, dan dukungan teknis ongoing pasca-peluncuran.</p></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why" class="sec">
+  <div class="why-g">
+    <div class="rev">
+      <span class="sec-label"><span class="sec-label-line"></span><span data-i="why.label">Mengapa ThinkEdge</span></span>
+      <h2 class="sec-title" data-i="why.title">Kami Bukan Vendor.<br/>Kami Mitra Teknologi Anda.</h2>
+      <div class="why-pts">
+        <div class="why-pt"><div class="why-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="why-pt-t" data-i="w1.t">Solusi, Bukan Template</div><p class="why-pt-d" data-i="w1.d">Setiap sistem kami rancang dari nol berdasarkan kebutuhan spesifik bisnis Anda.</p></div></div>
+        <div class="why-pt"><div class="why-ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="why-pt-t" data-i="w2.t">Tim Lintas Disiplin</div><p class="why-pt-d" data-i="w2.d">Engineer, data scientist, dan business analyst dalam satu tim terpadu yang saling melengkapi.</p></div></div>
+        <div class="why-pt"><div class="why-ico"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><div><div class="why-pt-t" data-i="w3.t">Transparansi Penuh</div><p class="why-pt-d" data-i="w3.d">Progress, biaya, dan timeline selalu terbuka dan terdokumentasi. Tidak ada biaya kejutan.</p></div></div>
+        <div class="why-pt"><div class="why-ico"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div><div class="why-pt-t" data-i="w4.t">Support Jangka Panjang</div><p class="why-pt-d" data-i="w4.d">Kami ada untuk iterasi, scale-up, dan evolusi sistem setelah go-live.</p></div></div>
+      </div>
+    </div>
+    <div class="mc rev">
+      <div class="mc-item"><div class="mc-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div><div class="mc-v" data-i="m1.v">3× Lebih Cepat</div><div class="mc-t" data-i="m1.t">Rata-rata delivery vs vendor konvensional</div></div></div>
+      <div class="mc-item"><div class="mc-icon"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div><div class="mc-v" data-i="m2.v">40% Efisiensi</div><div class="mc-t" data-i="m2.t">Penghematan biaya operasional pasca implementasi</div></div></div>
+      <div class="mc-item"><div class="mc-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div><div class="mc-v" data-i="m3.v">50+ Enterprise</div><div class="mc-t" data-i="m3.t">Klien dari fintech, manufaktur, ritel & kesehatan</div></div></div>
+      <div class="mc-item"><div class="mc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div><div class="mc-v" data-i="m4.v">ISO-Ready</div><div class="mc-t" data-i="m4.t">Keamanan dan tata kelola sesuai standar industri</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-mesh"></div>
+  <div class="cta-in rev">
+    <span class="sec-label" style="justify-content:center"><span class="sec-label-line"></span><span data-i="cta.label">Mulai Sekarang</span></span>
+    <h2 class="cta-t" data-i="cta.title">Siap Membawa Bisnis Anda<br/>ke Level Berikutnya?</h2>
+    <p class="cta-s" data-i="cta.sub">Konsultasi pertama gratis. Kami analisis kebutuhan Anda dan berikan rekomendasi tanpa komitmen apapun.</p>
+    <div class="cta-f">
+      <input type="email" class="cta-in-f" id="ctaEmail" placeholder="Email bisnis Anda" data-i="cta.ph"/>
+      <button class="cta-sub-btn" id="ctaBtn" onclick="doSubmit()"><span data-i="cta.btn">Hubungi →</span></button>
+    </div>
+    <div class="cta-div"><span class="cta-div-line"></span><span class="cta-div-txt">atau</span><span class="cta-div-line"></span></div>
+    <p class="cta-note" data-i="cta.note">WhatsApp kami di <a href="tel:+628120000000">+62 812-0000-0000</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="fl"><div class="fl-mark"><svg viewBox="0 0 14 14"><path d="M3 7h8M7 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="fl-think">Think</span><span class="fl-edge">Edge</span></a>
+  <p class="fc" data-i="ft.copy">© 2025 ThinkEdge. All rights reserved.</p>
+  <div class="fls"><a href="#" data-i="ft.p">Privasi</a><a href="#" data-i="ft.t">Ketentuan</a><a href="#cta" data-i="ft.c">Kontak</a></div>
+</footer>
+
+<script>
+const T={
+  id:{"nav.svc":"Layanan","nav.prj":"Proyek","nav.prc":"Proses","nav.why":"Mengapa Kami","nav.cta":"Konsultasi Gratis","hero.badge":"IT Consulting · AI · Pengembangan Sistem","hero.t1":"Bisnis Anda Butuh","hero.t2":"Teknologi yang Berpikir.","hero.t3":"Kami Wujudkan.","hero.sub":"ThinkEdge menghadirkan solusi IT end-to-end — dari sistem bisnis, pengembangan aplikasi, hingga AI & Machine Learning — dirancang khusus untuk akselerasi pertumbuhan perusahaan Anda.","hero.cta1":"Mulai Konsultasi","hero.cta2":"Lihat Proyek Kami","hero.s1":"Proyek Selesai","hero.s2":"Kepuasan Klien","hero.s3":"Tahun Pengalaman","hero.s4":"Enterprise Klien","mq.label":"Stack & Teknologi yang Kami Kuasai","svc.label":"Layanan","svc.title":"Satu Partner.\nSemua Kebutuhan IT.","svc.sub":"Dari konsultasi strategis hingga deployment — kami tangani end-to-end dengan metodologi proven dan tim berpengalaman.","s1.n":"Konsultasi IT Strategis","s1.d":"Analisis mendalam kebutuhan bisnis dan perancangan roadmap teknologi yang tepat sasaran, efisien, dan scalable.","s2.n":"Pengembangan Sistem & Aplikasi","s2.d":"Custom software, ERP, CRM, hingga platform SaaS. Sistem yang benar-benar sesuai alur kerja bisnis Anda.","s3.n":"AI & Machine Learning","s3.d":"Otomasi cerdas, prediksi bisnis, NLP, computer vision, integrasi LLM. Kami jadikan AI keunggulan kompetitif Anda.","s4.n":"Cloud & DevOps","s4.d":"Migrasi cloud, CI/CD pipeline, containerization, dan monitoring. Infrastruktur lebih andal dan hemat biaya.","prj.label":"Proyek Unggulan","prj.title":"Hasil Nyata.\nKlien Puas.","prj.sub":"Beberapa proyek yang telah kami selesaikan dan memberikan dampak signifikan bagi bisnis klien.","prc.label":"Proses Kerja","prc.title":"Dari Ide ke Produk Nyata","prc.sub":"Metodologi terstruktur dan transparan — Anda selalu tahu progres ada di tahap mana.","pc1.t":"Discovery & Audit","pc1.d":"Kami pelajari proses bisnis, pain point, dan tujuan Anda. Output: brief teknis dan rekomendasi solusi.","pc2.t":"Desain & Arsitektur","pc2.d":"Wireframe, arsitektur sistem, dan prototype interaktif sebelum satu baris kode ditulis.","pc3.t":"Development Sprint","pc3.d":"Agile sprint 2 minggu dengan demo rutin. Anda bisa lihat progres dan beri feedback langsung.","pc4.t":"Deploy & Support","pc4.d":"Go-live mulus, training tim Anda, dan dukungan teknis ongoing pasca-peluncuran.","why.label":"Mengapa ThinkEdge","why.title":"Kami Bukan Vendor.\nKami Mitra Teknologi Anda.","w1.t":"Solusi, Bukan Template","w1.d":"Setiap sistem kami rancang dari nol berdasarkan kebutuhan spesifik bisnis Anda.","w2.t":"Tim Lintas Disiplin","w2.d":"Engineer, data scientist, dan business analyst dalam satu tim terpadu.","w3.t":"Transparansi Penuh","w3.d":"Progress, biaya, dan timeline selalu terbuka. Tidak ada biaya kejutan.","w4.t":"Support Jangka Panjang","w4.d":"Kami ada untuk iterasi, scale-up, dan evolusi sistem setelah go-live.","m1.v":"3× Lebih Cepat","m1.t":"Rata-rata delivery vs vendor konvensional","m2.v":"40% Efisiensi","m2.t":"Penghematan biaya operasional pasca implementasi","m3.v":"50+ Enterprise","m3.t":"Klien dari fintech, manufaktur, ritel & kesehatan","m4.v":"ISO-Ready","m4.t":"Keamanan dan tata kelola sesuai standar industri","cta.label":"Mulai Sekarang","cta.title":"Siap Membawa Bisnis Anda\nke Level Berikutnya?","cta.sub":"Konsultasi pertama gratis. Kami analisis kebutuhan Anda dan berikan rekomendasi tanpa komitmen apapun.","cta.ph":"Email bisnis Anda","cta.btn":"Hubungi →","cta.note":"WhatsApp kami di","ft.copy":"© 2025 ThinkEdge. All rights reserved.","ft.p":"Privasi","ft.t":"Ketentuan","ft.c":"Kontak"},
+  en:{"nav.svc":"Services","nav.prj":"Projects","nav.prc":"Process","nav.why":"Why Us","nav.cta":"Free Consultation","hero.badge":"IT Consulting · AI · System Development","hero.t1":"Your Business Needs","hero.t2":"Technology that Thinks.","hero.t3":"We Make It Real.","hero.sub":"ThinkEdge delivers end-to-end IT solutions — from business systems, application development, to AI & Machine Learning — custom-built to accelerate your company's growth.","hero.cta1":"Start Consulting","hero.cta2":"View Our Projects","hero.s1":"Projects Done","hero.s2":"Client Satisfaction","hero.s3":"Years of Experience","hero.s4":"Enterprise Clients","mq.label":"Technologies & Stack We Master","svc.label":"Services","svc.title":"One Partner.\nAll Your IT Needs.","svc.sub":"From strategic consulting to deployment — we handle it end-to-end with proven methodology and experienced teams.","s1.n":"Strategic IT Consulting","s1.d":"In-depth business analysis and technology roadmap design — targeted, efficient, and scalable for long-term growth.","s2.n":"System & App Development","s2.d":"Custom software, ERP, CRM, to SaaS platforms. Systems truly built for your business workflow.","s3.n":"AI & Machine Learning","s3.d":"Intelligent automation, prediction, NLP, computer vision, LLM integration. We turn AI into your competitive edge.","s4.n":"Cloud & DevOps","s4.d":"Cloud migration, CI/CD pipelines, containerization, and monitoring. More reliable and cost-efficient infrastructure.","prj.label":"Featured Projects","prj.title":"Real Results.\nHappy Clients.","prj.sub":"Selected projects we've delivered that created significant impact for our clients.","prc.label":"Work Process","prc.title":"From Idea to Real Product","prc.sub":"Structured and transparent methodology — you always know where the project stands.","pc1.t":"Discovery & Audit","pc1.d":"We study your business processes, pain points, and goals. Output: technical brief and solution recommendations.","pc2.t":"Design & Architecture","pc2.d":"Wireframes, system architecture, and interactive prototypes before a single line of code is written.","pc3.t":"Development Sprint","pc3.d":"2-week agile sprints with regular demos. You can see progress and give feedback directly.","pc4.t":"Deploy & Support","pc4.d":"Smooth go-live, team training, and ongoing technical support after launch.","why.label":"Why ThinkEdge","why.title":"We're Not a Vendor.\nWe're Your Tech Partner.","w1.t":"Solutions, Not Templates","w1.d":"Every system we build from scratch based on your specific business needs.","w2.t":"Cross-Disciplinary Team","w2.d":"Engineers, data scientists, and business analysts in one integrated team.","w3.t":"Full Transparency","w3.d":"Progress, costs, and timelines are always open and documented. No surprise fees.","w4.t":"Long-Term Support","w4.d":"We're here for iterations, scale-up, and system evolution well after go-live.","m1.v":"3× Faster","m1.t":"Average delivery vs conventional vendors","m2.v":"40% Efficiency","m2.t":"Operational cost savings post-implementation","m3.v":"50+ Enterprise","m3.t":"Clients from fintech, manufacturing, retail & healthcare","m4.v":"ISO-Ready","m4.t":"Security and governance per industry standards","cta.label":"Get Started","cta.title":"Ready to Take Your Business\nto the Next Level?","cta.sub":"First consultation is free. We analyze your needs and provide recommendations with no commitment.","cta.ph":"Your business email","cta.btn":"Contact Us →","cta.note":"Or WhatsApp us at","ft.copy":"© 2025 ThinkEdge. All rights reserved.","ft.p":"Privacy","ft.t":"Terms","ft.c":"Contact"}
+};
+
+const PJ_ICONS=[
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20V9l5-4v4l5-4v4l5-4v15H2z"/><path d="M6 20v-5h3v5M12 11h3v3h-3z"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.46 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.14z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.46 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.14z"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/><path d="M9 12h6M12 9v6"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="3" y1="20" x2="21" y2="20"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 4v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`
+];
+
+const PJ=[
+  {bg:"linear-gradient(140deg,#120A05 0%,#1F1008 60%,#2A1605 100%)",cat:{id:"Manufaktur · ERP",en:"Manufacturing · ERP"},title:{id:"SinarMas ERP Integration",en:"SinarMas ERP Integration"},short:{id:"Integrasi ERP lintas 12 pabrik untuk efisiensi produksi nasional.",en:"Cross-factory ERP integration across 12 plants for national production efficiency."},desc:{id:"Merancang dan mengimplementasikan sistem ERP terpadu yang menghubungkan 12 pabrik di seluruh Indonesia. Mencakup manajemen inventaris real-time, rantai pasokan, dan laporan keuangan terintegrasi.",en:"Designed and implemented a unified ERP system connecting 12 factories across Indonesia. Covers real-time inventory management, supply chain, and integrated financial reporting."},client:{id:"Perusahaan Manufaktur",en:"Manufacturing Company"},dur:{id:"8 Bulan",en:"8 Months"},year:"2023",stack:["Laravel","Vue.js","PostgreSQL","Docker","Redis"],res:{id:["Waktu pelaporan berkurang dari 3 hari → 2 jam","Efisiensi biaya operasional 35% per tahun","Visibilitas inventaris real-time di 12 lokasi","ROI positif dalam 6 bulan pertama"],en:["Reporting time reduced from 3 days → 2 hours","35% annual operational cost efficiency","Real-time inventory visibility across 12 locations","Positive ROI within first 6 months"]}},
+  {bg:"linear-gradient(140deg,#090A14 0%,#101525 60%,#162032 100%)",cat:{id:"Fintech · AI/ML",en:"Fintech · AI/ML"},title:{id:"SmartCredit AI Engine",en:"SmartCredit AI Engine"},short:{id:"Model AI credit scoring real-time berbasis perilaku nasabah.",en:"Real-time AI credit scoring model based on customer behavior."},desc:{id:"Membangun model machine learning untuk credit scoring berbasis data alternatif — riwayat transaksi, pola perilaku, dan data psikografis. Model berjalan real-time dengan latensi < 200ms.",en:"Built an ML model for credit scoring based on alternative data — transaction history, behavioral patterns, and psychographic data. Model runs real-time with <200ms latency."},client:{id:"Perusahaan Fintech",en:"Fintech Company"},dur:{id:"6 Bulan",en:"6 Months"},year:"2024",stack:["Python","PyTorch","FastAPI","AWS SageMaker","PostgreSQL"],res:{id:["Akurasi prediksi default 94.3%","Proses approval: 2 hari → 30 detik","Penurunan NPL 28% dalam 6 bulan","50.000+ aplikasi kredit/bulan"],en:["94.3% default prediction accuracy","Approval process: 2 days → 30 seconds","28% NPL reduction in 6 months","50,000+ credit applications/month"]}},
+  {bg:"linear-gradient(140deg,#031008 0%,#06180D 60%,#0A2014 100%)",cat:{id:"Kesehatan · Platform",en:"Healthcare · Platform"},title:{id:"MedConnect Telemedicine",en:"MedConnect Telemedicine"},short:{id:"Platform telemedicine end-to-end dengan AI triage dan rekam medis digital.",en:"End-to-end telemedicine platform with AI triage and digital medical records."},desc:{id:"Platform telemedicine lengkap dengan video consultation, AI-powered symptom checker, rekam medis digital terintegrasi BPJS, dan sistem antrian cerdas. Tersedia di Web, Android, dan iOS.",en:"Complete telemedicine platform with video consultation, AI-powered symptom checker, BPJS-integrated digital medical records, and smart queuing. Available on Web, Android, and iOS."},client:{id:"Jaringan Rumah Sakit",en:"Hospital Network"},dur:{id:"10 Bulan",en:"10 Months"},year:"2023",stack:["React Native","Node.js","WebRTC","TensorFlow","GCP","MongoDB"],res:{id:["200.000+ konsultasi tahun pertama","Rating dokter rata-rata 4.8/5.0","Waktu tunggu berkurang 70%","Terintegrasi di 45 klinik & rumah sakit"],en:["200,000+ consultations in year one","Average doctor rating 4.8/5.0","Waiting time reduced 70%","Integrated across 45 clinics & hospitals"]}},
+  {bg:"linear-gradient(140deg,#140606 0%,#200A0A 60%,#2C1010 100%)",cat:{id:"Retail · Omnichannel",en:"Retail · Omnichannel"},title:{id:"RetailMax Omnichannel",en:"RetailMax Omnichannel"},short:{id:"Platform omnichannel yang menyatukan 200+ toko fisik dengan e-commerce.",en:"Omnichannel platform unifying 200+ physical stores with e-commerce."},desc:{id:"Sistem omnichannel yang menyatukan 200+ toko fisik dengan platform e-commerce. Fitur: unified inventory, AI recommendation engine, loyalty program terintegrasi, dan dashboard analitik real-time.",en:"Omnichannel system unifying 200+ physical stores with e-commerce. Features: unified inventory, AI recommendation engine, integrated loyalty program, and real-time analytics dashboard."},client:{id:"Jaringan Retail Nasional",en:"National Retail Chain"},dur:{id:"12 Bulan",en:"12 Months"},year:"2022",stack:["React.js","Laravel","MySQL","Elasticsearch","Redis","Kubernetes"],res:{id:["Revenue online naik 340% dalam 1 tahun","Stok out-of-stock berkurang 65%","Loyalty member: 50K → 800K","Integrasi 200+ toko & 5 marketplace"],en:["Online revenue up 340% in 1 year","Out-of-stock incidents down 65%","Loyalty members: 50K → 800K","Integrated with 200+ stores & 5 marketplaces"]}},
+  {bg:"linear-gradient(140deg,#0A0A04 0%,#141408 60%,#1E1E0C 100%)",cat:{id:"Corporate · BI & Analytics",en:"Corporate · BI & Analytics"},title:{id:"DataVault Intelligence",en:"DataVault Intelligence"},short:{id:"Platform BI terpadu dengan dashboard eksekutif dan natural language query.",en:"Unified BI platform with executive dashboard and natural language query."},desc:{id:"Platform BI yang mengkonsolidasi data dari 15 sistem berbeda. Fitur: executive dashboard real-time, prediksi berbasis ML, automated reporting, dan natural language query.",en:"BI platform consolidating data from 15 different systems. Features: real-time executive dashboard, ML-based predictions, automated reporting, and natural language query."},client:{id:"Konglomerat Bisnis",en:"Business Conglomerate"},dur:{id:"7 Bulan",en:"7 Months"},year:"2024",stack:["Python","Apache Airflow","Redshift","Power BI","LangChain","FastAPI"],res:{id:["Data dari 15 sistem dalam 1 platform","Laporan eksekutif otomatis tiap pagi","Query bahasa natural untuk non-teknis","Hemat 40 jam/minggu kerja manual"],en:["Data from 15 systems in 1 platform","Automated executive reports every morning","Natural language queries for non-technical teams","Saving 40 hours/week of manual work"]}},
+  {bg:"linear-gradient(140deg,#040C14 0%,#081520 60%,#0C1E2C 100%)",cat:{id:"Logistik · IoT",en:"Logistics · IoT"},title:{id:"FleetIQ Smart Logistics",en:"FleetIQ Smart Logistics"},short:{id:"Manajemen armada berbasis IoT dan AI untuk optimasi rute pengiriman.",en:"IoT and AI-based fleet management for delivery route optimization."},desc:{id:"Platform manajemen armada cerdas mengintegrasikan 1.000+ kendaraan dengan sensor IoT. Fitur: tracking GPS real-time, AI route optimization, predictive maintenance, dan driver behavior analytics.",en:"Smart fleet management platform integrating 1,000+ vehicles with IoT sensors. Features: real-time GPS tracking, AI route optimization, predictive maintenance, and driver behavior analytics."},client:{id:"Perusahaan Logistik",en:"Logistics Company"},dur:{id:"9 Bulan",en:"9 Months"},year:"2023",stack:["Python","MQTT","TimescaleDB","React.js","TensorFlow","AWS IoT"],res:{id:["Efisiensi bahan bakar naik 23%","On-time delivery: 72% → 94%","Biaya maintenance turun 31%","1.000+ kendaraan terpantau real-time"],en:["Fuel efficiency up 23%","On-time delivery: 72% → 94%","Maintenance costs down 31%","1,000+ vehicles monitored real-time"]}}
+];
+
+let lang='id',theme='dark';
+const moonSVG=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+const sunSVG=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`;
+
+function toggleTheme(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);document.getElementById('themeBtn').innerHTML=theme==='dark'?sunSVG:moonSVG;}
+function toggleLang(){lang=lang==='id'?'en':'id';document.documentElement.setAttribute('data-lang',lang);document.getElementById('langBtn').textContent=lang==='id'?'EN':'ID';applyLang();renderProjects();}
+function applyLang(){const d=T[lang];document.querySelectorAll('[data-i]').forEach(el=>{const v=d[el.dataset.i];if(v)el.textContent=v;});const inp=document.getElementById('ctaEmail');if(inp)inp.placeholder=d['cta.ph']||'Email bisnis Anda';}
+
+function renderProjects(){
+  const g=document.getElementById('pjGrid');
+  const vt=lang==='id'?'Lihat Detail':'View Detail';
+  g.innerHTML=PJ.map((p,i)=>`<div class="pj-card rev" style="transition-delay:${i*.07}s" onclick="openPop(${i})"><div class="pj-thumb" style="background:${p.bg}"><div class="pj-thumb-icon">${PJ_ICONS[i]}</div><div class="pj-overlay"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>${vt}</div></div><div class="pj-body"><div class="pj-cat">${p.cat[lang]}</div><div class="pj-title">${p.title[lang]}</div><p class="pj-short">${p.short[lang]}</p><div class="pj-meta"><span>${p.year} · ${p.dur[lang]}</span><div class="pj-arr"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div></div></div>`).join('');
+  g.querySelectorAll('.rev').forEach(el=>rvObs.observe(el));
+}
+
+function openPop(i){
+  const p=PJ[i],L=lang;
+  document.getElementById('popupHd').style.background=p.bg;
+  document.getElementById('popupHdIcon').innerHTML=PJ_ICONS[i];
+  const rT=L==='id'?'Hasil & Dampak':'Results & Impact';
+  const cL=L==='id'?'Klien':'Client',dL=L==='id'?'Durasi':'Duration',yL=L==='id'?'Tahun':'Year';
+  document.getElementById('popupBd').innerHTML=`<div class="popup-cat">${p.cat[L]}</div><div class="popup-title">${p.title[L]}</div><p class="popup-desc">${p.desc[L]}</p><div class="popup-ig"><div class="popup-ii"><div class="popup-il">${cL}</div><div class="popup-iv">${p.client[L]}</div></div><div class="popup-ii"><div class="popup-il">${dL}</div><div class="popup-iv">${p.dur[L]}</div></div><div class="popup-ii"><div class="popup-il">${yL}</div><div class="popup-iv">${p.year}</div></div><div class="popup-ii"><div class="popup-il">Tech Stack</div><div class="popup-stack">${p.stack.map(s=>`<span class="sb">${s}</span>`).join('')}</div></div></div><div class="popup-res"><div class="popup-res-t"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>${rT}</div>${p.res[L].map(r=>`<div class="res-item"><span class="res-d"></span>${r}</div>`).join('')}</div>`;
+  document.getElementById('popupOv').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closePop(e){
+  if(e&&e.target!==document.getElementById('popupOv')&&!e.target.closest('.popup-x'))return;
+  document.getElementById('popupOv').classList.remove('on');document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('popupOv').classList.remove('on');document.body.style.overflow='';}});
+
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>50));
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open');document.getElementById('burger').classList.toggle('open');}
+document.getElementById('navLinks').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navLinks').classList.remove('open');document.getElementById('burger').classList.remove('open');}));
+
+const rvObs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rvObs.unobserve(e.target);}}),{threshold:.07});
+document.querySelectorAll('.rev').forEach(el=>rvObs.observe(el));
+
+function countUp(el,target,suffix){let s=null;const dur=2400;const go=ts=>{if(!s)s=ts;const p=Math.min((ts-s)/dur,1);el.textContent=Math.floor((1-Math.pow(1-p,3))*target)+suffix;if(p<1)requestAnimationFrame(go);};requestAnimationFrame(go);}
+const cntObs=new IntersectionObserver(ent=>{if(ent[0].isIntersecting){document.querySelectorAll('[data-counter]').forEach(el=>countUp(el,+el.dataset.counter,el.dataset.suffix||''));cntObs.disconnect();}},{threshold:.4});
+const hs=document.querySelector('.hero-stats');if(hs)cntObs.observe(hs);
+
+const cur=document.getElementById('cur'),curR=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.pj-card,.sv-card,.mc-item,.proc-step,.stat').forEach(el=>{el.addEventListener('mouseenter',()=>{cur.classList.add('expand');curR.classList.add('expand');});el.addEventListener('mouseleave',()=>{cur.classList.remove('expand');curR.classList.remove('expand');});});
+
+function doSubmit(){
+  const inp=document.getElementById('ctaEmail'),btn=document.getElementById('ctaBtn');
+  if(!inp.value.includes('@')){inp.style.borderColor='#f56565';inp.style.boxShadow='0 0 0 3px rgba(245,101,101,.1)';inp.focus();setTimeout(()=>{inp.style.borderColor='';inp.style.boxShadow='';},1600);return;}
+  btn.innerHTML=lang==='id'?'Terkirim ✓':'Sent ✓';btn.style.background='#48bb78';inp.value='';
+  setTimeout(()=>{btn.innerHTML=`<span data-i="cta.btn">${T[lang]['cta.btn']}</span>`;btn.style.background='';},3200);
+}
+
+renderProjects();applyLang();
+</script>
+</body>
 </html>
